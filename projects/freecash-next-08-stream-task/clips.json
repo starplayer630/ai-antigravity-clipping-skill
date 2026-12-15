@@ -1,0 +1,21 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFD43B",
+  "words_per_line": 3,
+  "uppercase": false,
+  "hook": true
+ },
+ "clips": [
+  {
+   "id": "08",
+   "start": 0.0,
+   "end": 36.0,
+   "hook": "Running Freecash stream is insane",
+   "title": "Running This Stream Is an Insane Task",
+   "caption": "Behind the scenes of Freecash Christmas Express \u2014 24 cities in 24 days, a $100,000 prize pool, and batteries everywhere. Watch live, cheer Benji on, and join the journey! #freecash",
+   "reframe": "fit",
+   "tighten": false
+  }
+ ]
+}
