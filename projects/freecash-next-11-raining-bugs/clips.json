@@ -1,0 +1,21 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFD43B",
+  "words_per_line": 3,
+  "uppercase": false,
+  "hook": true
+ },
+ "clips": [
+  {
+   "id": "11",
+   "start": 0.0,
+   "end": 28.0,
+   "hook": "Freecash Santa, it's raining bugs",
+   "title": "It Started Raining Bugs on Santa",
+   "caption": "Sunset surprises on the Freecash Christmas Express \u2014 24 cities in 24 days, a $100,000 prize pool, and nature joining in. Watch live, cheer Benji on, and you could be next! #freecash",
+   "reframe": "fit",
+   "tighten": false
+  }
+ ]
+}
