@@ -50,6 +50,8 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,DejaVu Sans,64,&H00FFFFFF,{accent_ass},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,60,60,430,1
 Style: Hook,DejaVu Sans,58,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,60,60,260,1
 Style: Wm,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H80222222,&H80222222,-1,0,0,0,100,100,0,0,3,16,0,8,60,60,110,1
+Style: CapK,DejaVu Sans,76,&H0000FFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,2,60,60,360,1
+Style: HookBig,DejaVu Sans,72,&H0000FFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,8,0,8,60,60,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -85,23 +87,31 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 txt = txt.upper()
             txt = txt.replace("\\", "").replace("{", "").replace("}", "")
             parts.append(txt)
-        # highlight: colour the whole group in white; the spoken-word karaoke
-        # sweep is approximated by the group timing (one group = one beat).
-        events.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,{' '.join(parts)}")
+        if style.get("karaoke"):
+            # word-by-word karaoke: upcoming white (Secondary), spoken fills yellow (Primary)
+            seg = []
+            for w, txt in zip(g, parts):
+                cs = max(1, int(round((w["end"] - w["start"]) * 100)))
+                seg.append(f"{{\\k{cs}}}{txt}")
+            events.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},CapK,,0,0,0,,{' '.join(seg)}")
+        else:
+            events.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,{' '.join(parts)}")
     wm = style.get("watermark") or clip.get("watermark")
     if wm:
         wm = str(wm).replace("{", "").replace("}", "")
         events.append(f"Dialogue: 2,{ass_time(0)},{ass_time(dur)},Wm,,0,0,0,,{wm}")
     if style.get("hook", True) and clip.get("hook"):
         hook = clip["hook"].upper().replace("{", "").replace("}", "")
-        events.append(f"Dialogue: 1,{ass_time(0)},{ass_time(min(3.5, dur))},Hook,,0,0,0,,{hook}")
-        if dur > 40:
+        hstyle = "HookBig" if style.get("hook_big") else "Hook"
+        hdur = 3.0 if style.get("hook_big") else 3.5
+        events.append(f"Dialogue: 1,{ass_time(0)},{ass_time(min(hdur, dur))},{hstyle},,0,0,0,,{hook}")
+        if dur > 40 and not style.get("hook_big"):
             mid = dur / 2
-            events.append(f"Dialogue: 1,{ass_time(mid)},{ass_time(mid + 2)},Hook,,0,0,0,,{hook}")
+            events.append(f"Dialogue: 1,{ass_time(mid)},{ass_time(mid + 2)},{hstyle},,0,0,0,,{hook}")
     with open(path, "w", encoding="utf-8") as f:
         f.write(header + "\n".join(events) + "\n")
 
-def video_filter(clip, sw, sh, ass_path):
+def video_filter(clip, sw, sh, ass_path, style=None):
     mode = clip.get("reframe", "crop")
     focus = float(clip.get("focus_x", 0.5))
     if mode == "fit":
@@ -126,11 +136,16 @@ def video_filter(clip, sw, sh, ass_path):
             else:
                 x, y = 0, (sh - ch) // 2
         vf = f"[0:v]crop={cw}:{ch}:{x}:{y},scale={W}:{H}[base]"
+    if style and style.get("bottom_bar"):
+        vf += ";[base]drawbox=x=0:y=1640:w=1080:h=280:color=black@0.88:t=fill[bar]"
+        base = "bar"
+    else:
+        base = "base"
     if ass_path:
         esc = ass_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
-        vf += f";[base]ass='{esc}'[vout]"
+        vf += f";[{base}]ass='{esc}'[vout]"
     else:
-        vf += ";[base]null[vout]"
+        vf += f";[{base}]null[vout]"
     return vf
 
 def main():
@@ -167,7 +182,7 @@ def main():
         if words or clip.get("hook") or style.get("watermark") or clip.get("watermark"):
             build_ass(clip, words, style, tmp_ass)
             ass_path = os.path.abspath(tmp_ass)
-        vf = video_filter(clip, sw, sh, ass_path)
+        vf = video_filter(clip, sw, sh, ass_path, style)
 
         if a.preview:
             frames = []
