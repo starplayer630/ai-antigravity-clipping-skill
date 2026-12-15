@@ -1,0 +1,22 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFD43B",
+  "words_per_line": 3,
+  "uppercase": false,
+  "hook": true
+ },
+ "clips": [
+  {
+   "id": "01",
+   "start": 0.0,
+   "end": 24.0,
+   "hook": "Freecash Max sets first challenge",
+   "title": "Max Set Santa's First Challenge",
+   "caption": "Max has a plan for Santa on the Freecash Christmas Express \u2014 24 cities in 24 days, a $100,000 prize pool, and challenges everywhere. Watch live, cheer Benji on, and you could be next! #freecash",
+   "reframe": "crop",
+   "focus_x": 0.45,
+   "tighten": false
+  }
+ ]
+}
