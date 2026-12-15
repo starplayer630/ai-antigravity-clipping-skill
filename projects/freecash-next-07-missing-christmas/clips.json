@@ -1,0 +1,21 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFD43B",
+  "words_per_line": 3,
+  "uppercase": false,
+  "hook": true
+ },
+ "clips": [
+  {
+   "id": "07",
+   "start": 0.0,
+   "end": 30.0,
+   "hook": "Missing Christmas for Freecash trip",
+   "title": "They Missed Christmas for This Road Trip",
+   "caption": "Sacrificing Christmas for the Freecash Christmas Express \u2014 24 cities in 24 days, a $100,000 prize pool, and giving something back. Watch live, cheer Benji on, and join the journey! #freecash",
+   "reframe": "fit",
+   "tighten": false
+  }
+ ]
+}
