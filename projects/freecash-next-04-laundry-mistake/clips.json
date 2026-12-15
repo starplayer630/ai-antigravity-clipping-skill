@@ -1,0 +1,22 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFD43B",
+  "words_per_line": 3,
+  "uppercase": false,
+  "hook": true
+ },
+ "clips": [
+  {
+   "id": "04",
+   "start": 0.0,
+   "end": 35.0,
+   "hook": "Freecash Santa laundry went wrong",
+   "title": "Benji's Laundry Day Went Sideways",
+   "caption": "Laundry day got complicated on the Freecash Christmas Express \u2014 24 cities in 24 days, a $100,000 prize pool, and chaos in between. Watch live and cheer Benji on! #freecash",
+   "reframe": "crop",
+   "focus_x": 0.7,
+   "tighten": false
+  }
+ ]
+}
