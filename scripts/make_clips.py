@@ -50,7 +50,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,DejaVu Sans,64,&H00FFFFFF,{accent_ass},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,60,60,430,1
 Style: Hook,DejaVu Sans,58,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,60,60,260,1
 Style: Wm,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H80222222,&H80222222,-1,0,0,0,100,100,0,0,3,16,0,8,60,60,170,1
-Style: CapK,DejaVu Sans,76,&H0000FFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,2,60,60,430,1
+Style: CapK,DejaVu Sans,76,&H0000FFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,2,60,60,500,1
 Style: HookBig,DejaVu Sans,72,&H0000FFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,8,0,8,60,60,350,1
 
 [Events]
@@ -96,10 +96,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             events.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},CapK,,0,0,0,,{' '.join(seg)}")
         else:
             events.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,{' '.join(parts)}")
-    wm = style.get("watermark") or clip.get("watermark")
-    if wm:
-        wm = str(wm).replace("{", "").replace("}", "")
-        events.append(f"Dialogue: 2,{ass_time(0)},{ass_time(dur)},Wm,,0,0,0,,{wm}")
+    # watermark is drawn as a PNG pill overlay (emoji glyphs tofu in libass)
     if style.get("hook", True) and clip.get("hook"):
         hook = clip["hook"].upper().replace("{", "").replace("}", "")
         hstyle = "HookBig" if style.get("hook_big") else "Hook"
@@ -111,7 +108,32 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     with open(path, "w", encoding="utf-8") as f:
         f.write(header + "\n".join(events) + "\n")
 
-def video_filter(clip, sw, sh, ass_path, style=None):
+def make_pill(text, path):
+    from PIL import Image, ImageDraw, ImageFont
+    label = text.replace("🎄", "").strip()
+    font = None
+    for fp in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
+        if os.path.exists(fp):
+            font = ImageFont.truetype(fp, 46); break
+    if font is None:
+        font = ImageFont.load_default()
+    tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    tw = tmp.textlength(label, font=font)
+    w, h = int(tw + 150), 92
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=46, fill=(25, 25, 25, 235))
+    # little Christmas tree
+    cx = 52
+    d.polygon([(cx, 14), (cx - 24, 52), (cx + 24, 52)], fill=(34, 160, 70, 255))
+    d.polygon([(cx, 34), (cx - 28, 72), (cx + 28, 72)], fill=(28, 140, 60, 255))
+    d.rectangle([cx - 5, 72, cx + 5, 84], fill=(120, 72, 30, 255))
+    d.ellipse([cx - 6, 6, cx + 6, 18], fill=(255, 210, 60, 255))
+    d.text((96, h / 2), label, font=font, fill=(255, 255, 255, 255), anchor="lm")
+    img.save(path)
+    return path
+
+def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None):
     mode = clip.get("reframe", "crop")
     focus = float(clip.get("focus_x", 0.5))
     if mode == "fit":
@@ -136,11 +158,21 @@ def video_filter(clip, sw, sh, ass_path, style=None):
             else:
                 x, y = 0, (sh - ch) // 2
         vf = f"[0:v]crop={cw}:{ch}:{x}:{y},scale={W}:{H}[base]"
-    if style and style.get("bottom_bar"):
-        vf += ";[base]drawbox=x=0:y=1520:w=1080:h=400:color=black@0.92:t=fill[bar]"
-        base = "bar"
+    zoom = float(clip.get("zoom", 1) or 1)
+    if zoom > 1:
+        vf += (f";[base]crop=iw/{zoom}:ih/{zoom}:"
+               f"(iw-iw/{zoom})*{focus}:(ih-ih/{zoom})*0.35,scale={W}:{H}[zoomed]")
+        base = "zoomed"
     else:
         base = "base"
+    if style and style.get("bottom_bar"):
+        vf += (f";[{base}]drawbox=x=0:y=0:w=1080:h=150:color=black:t=fill,"
+               f"drawbox=x=0:y=1450:w=1080:h=470:color=black:t=fill[bar]")
+        base = "bar"
+    if pill_path:
+        esc = pill_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+        vf += f";movie='{esc}'[pill];[{base}][pill]overlay=(W-w)/2:165[pilled]"
+        base = "pilled"
     if ass_path:
         esc = ass_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
         vf += f";[{base}]ass='{esc}'[vout]"
@@ -182,7 +214,12 @@ def main():
         if words or clip.get("hook") or style.get("watermark") or clip.get("watermark"):
             build_ass(clip, words, style, tmp_ass)
             ass_path = os.path.abspath(tmp_ass)
-        vf = video_filter(clip, sw, sh, ass_path, style)
+        pill_path = None
+        wm_text = style.get("watermark") or clip.get("watermark")
+        if wm_text:
+            pill_path = os.path.abspath(os.path.join(a.out, ".pill.png"))
+            make_pill(str(wm_text), pill_path)
+        vf = video_filter(clip, sw, sh, ass_path, style, pill_path)
 
         if a.preview:
             frames = []
