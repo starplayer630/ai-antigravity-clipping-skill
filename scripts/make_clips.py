@@ -49,9 +49,9 @@ PlayResY: {H}
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,DejaVu Sans,64,&H00FFFFFF,{accent_ass},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,60,60,430,1
 Style: Hook,DejaVu Sans,58,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,60,60,260,1
-Style: Wm,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H80222222,&H80222222,-1,0,0,0,100,100,0,0,3,16,0,8,60,60,110,1
-Style: CapK,DejaVu Sans,76,&H0000FFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,2,60,60,360,1
-Style: HookBig,DejaVu Sans,72,&H0000FFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,8,0,8,60,60,300,1
+Style: Wm,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H80222222,&H80222222,-1,0,0,0,100,100,0,0,3,16,0,8,60,60,170,1
+Style: CapK,DejaVu Sans,76,&H0000FFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,2,60,60,430,1
+Style: HookBig,DejaVu Sans,72,&H0000FFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,8,0,8,60,60,350,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -137,7 +137,7 @@ def video_filter(clip, sw, sh, ass_path, style=None):
                 x, y = 0, (sh - ch) // 2
         vf = f"[0:v]crop={cw}:{ch}:{x}:{y},scale={W}:{H}[base]"
     if style and style.get("bottom_bar"):
-        vf += ";[base]drawbox=x=0:y=1640:w=1080:h=280:color=black@0.88:t=fill[bar]"
+        vf += ";[base]drawbox=x=0:y=1520:w=1080:h=400:color=black@0.92:t=fill[bar]"
         base = "bar"
     else:
         base = "base"
