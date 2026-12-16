@@ -18,8 +18,8 @@
    "hook": "BEN FRANKLIN SAID IT TOO",
    "title": "Even Ben Franklin Knows Freecash 🎅",
    "caption": "Watch the Freecash Christmas Express livestream! 🎄 24 cities in 24 days, $100,000 prize pool 🎅 #freecash #christmasexpress #santa #benji",
-   "reframe": "fit",
-   "focus_x": 0.5,
+   "reframe": "crop",
+   "focus_x": 0.2,
    "tighten": false
   }
  ]
