@@ -1,0 +1,26 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFD43B",
+  "words_per_line": 3,
+  "uppercase": false,
+  "hook": true,
+  "hook_big": true,
+  "karaoke": true,
+  "bottom_bar": true,
+  "watermark": "🎄 Freecash Christmas Express"
+ },
+ "clips": [
+  {
+   "id": "05",
+   "start": 0.0,
+   "end": 15.3,
+   "hook": "FLORIDA'S NEW MOTTO IS WHAT?",
+   "title": "Benji Invents Florida's New Motto 🎅",
+   "caption": "Watch the Freecash Christmas Express livestream! 🎄 24 cities in 24 days, $100,000 prize pool 🎅 #freecash #christmasexpress #santa #benji",
+   "reframe": "crop",
+   "focus_x": 0.72,
+   "tighten": false
+  }
+ ]
+}
