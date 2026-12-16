@@ -19,8 +19,9 @@
    "title": "Even Ben Franklin Knows Freecash 🎅",
    "caption": "Watch the Freecash Christmas Express livestream! 🎄 24 cities in 24 days, $100,000 prize pool 🎅 #freecash #christmasexpress #santa #benji",
    "reframe": "crop",
-   "focus_x": 0.2,
-   "tighten": false
+   "focus_x": 0.62,
+   "tighten": false,
+   "zoom": 1.7
   }
  ]
 }
