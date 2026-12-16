@@ -1,0 +1,254 @@
+{
+ "words": [
+  {
+   "word": "Where's",
+   "start": 0.1,
+   "end": 0.32
+  },
+  {
+   "word": "the",
+   "start": 0.32,
+   "end": 0.42
+  },
+  {
+   "word": "bad",
+   "start": 0.42,
+   "end": 0.72
+  },
+  {
+   "word": "mood?",
+   "start": 0.72,
+   "end": 1.22
+  },
+  {
+   "word": "I",
+   "start": 1.72,
+   "end": 2.12
+  },
+  {
+   "word": "don't",
+   "start": 2.12,
+   "end": 2.28
+  },
+  {
+   "word": "have",
+   "start": 2.28,
+   "end": 2.42
+  },
+  {
+   "word": "a",
+   "start": 2.42,
+   "end": 2.52
+  },
+  {
+   "word": "bad",
+   "start": 2.52,
+   "end": 2.7
+  },
+  {
+   "word": "mood.",
+   "start": 2.7,
+   "end": 2.88
+  },
+  {
+   "word": "It's",
+   "start": 3.0,
+   "end": 3.14
+  },
+  {
+   "word": "hungry,",
+   "start": 3.14,
+   "end": 3.42
+  },
+  {
+   "word": "dude.",
+   "start": 3.56,
+   "end": 3.74
+  },
+  {
+   "word": "What",
+   "start": 3.92,
+   "end": 4.02
+  },
+  {
+   "word": "do",
+   "start": 4.02,
+   "end": 4.08
+  },
+  {
+   "word": "you",
+   "start": 4.08,
+   "end": 4.14
+  },
+  {
+   "word": "want",
+   "start": 4.14,
+   "end": 4.3
+  },
+  {
+   "word": "from",
+   "start": 4.3,
+   "end": 4.42
+  },
+  {
+   "word": "me?",
+   "start": 4.42,
+   "end": 4.84
+  },
+  {
+   "word": "I'm",
+   "start": 5.1,
+   "end": 5.3
+  },
+  {
+   "word": "hungry.",
+   "start": 5.3,
+   "end": 5.58
+  },
+  {
+   "word": "I",
+   "start": 6.12,
+   "end": 6.52
+  },
+  {
+   "word": "am",
+   "start": 6.52,
+   "end": 7.32
+  },
+  {
+   "word": "cranky.",
+   "start": 7.32,
+   "end": 7.8
+  },
+  {
+   "word": "I'm",
+   "start": 7.9,
+   "end": 7.98
+  },
+  {
+   "word": "hungry.",
+   "start": 7.98,
+   "end": 8.32
+  },
+  {
+   "word": "I'm",
+   "start": 9.14,
+   "end": 9.54
+  },
+  {
+   "word": "hungry.",
+   "start": 9.54,
+   "end": 10.26
+  },
+  {
+   "word": "I'm",
+   "start": 10.48,
+   "end": 10.48
+  },
+  {
+   "word": "hungry.",
+   "start": 10.48,
+   "end": 10.48
+  },
+  {
+   "word": "Yeah,",
+   "start": 11.54,
+   "end": 11.7
+  },
+  {
+   "word": "I'm",
+   "start": 11.8,
+   "end": 11.96
+  },
+  {
+   "word": "hungry.",
+   "start": 11.96,
+   "end": 12.26
+  },
+  {
+   "word": "I'm",
+   "start": 13.14,
+   "end": 13.4
+  },
+  {
+   "word": "green.",
+   "start": 13.4,
+   "end": 13.56
+  },
+  {
+   "word": "I'm",
+   "start": 14.64,
+   "end": 15.04
+  },
+  {
+   "word": "green.",
+   "start": 15.04,
+   "end": 15.24
+  },
+  {
+   "word": "Chill",
+   "start": 15.86,
+   "end": 16.06
+  },
+  {
+   "word": "out.",
+   "start": 16.06,
+   "end": 16.3
+  },
+  {
+   "word": "We'll",
+   "start": 17.64,
+   "end": 17.84
+  },
+  {
+   "word": "check",
+   "start": 17.84,
+   "end": 18.0
+  },
+  {
+   "word": "it",
+   "start": 18.0,
+   "end": 18.14
+  },
+  {
+   "word": "out.",
+   "start": 18.14,
+   "end": 18.34
+  },
+  {
+   "word": "You",
+   "start": 18.86,
+   "end": 19.26
+  },
+  {
+   "word": "will",
+   "start": 19.26,
+   "end": 19.36
+  },
+  {
+   "word": "like",
+   "start": 19.36,
+   "end": 19.5
+  },
+  {
+   "word": "it,",
+   "start": 19.5,
+   "end": 19.6
+  },
+  {
+   "word": "bro.",
+   "start": 19.64,
+   "end": 19.74
+  },
+  {
+   "word": "Come",
+   "start": 19.96,
+   "end": 20.06
+  },
+  {
+   "word": "on.",
+   "start": 20.06,
+   "end": 20.26
+  }
+ ]
+}
