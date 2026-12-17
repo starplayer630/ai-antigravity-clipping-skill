@@ -339,8 +339,10 @@ def main():
             music = os.path.abspath(os.path.join(a.out, ".phonk.wav"))
             make_phonk(music, dur + 0.1)
             esc = music.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
-            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,asplit=2[dlg][sc]"
-                     f";amovie='{esc}',atrim=0:{dur:.2f},volume=0.55[mus]"
+            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
+                     f"aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[dlg][sc]"
+                     f";amovie='{esc}',atrim=0:{dur:.2f},volume=0.55,"
+                     f"aformat=sample_rates=48000:channel_layouts=stereo[mus]"
                      f";[mus][sc]sidechaincompress=threshold=0.02:ratio=12:attack=5:release=250[duck]"
                      f";[dlg][duck]amix=inputs=2:duration=first:normalize=0,"
                      f"alimiter=limit=0.89,afade=t=in:st=0:d=0.01,"
