@@ -157,28 +157,38 @@ def make_pill(text, path):
     return path
 
 def make_phonk(path, dur, bpm=140):
-    """Synthesized license-free phonk-ish loop: sub bass + kick + hats."""
+    """Synthesized license-free phonk loop: cowbell melody + 808 + kick, soft hats."""
     import math, random, struct, wave
     sr = 48000
     n = int(sr * dur)
     beat = 60.0 / bpm
-    bass_notes = [55.0, 55.0, 65.41, 49.0]  # A1 A1 C2 G1
+    # A minor cowbell melody, 16 steps (Hz), 0 = rest
+    melody = [440, 0, 523.25, 0, 659.25, 0, 523.25, 440,
+              392, 0, 440, 0, 523.25, 0, 587.33, 523.25]
+    bass_notes = [110.0, 110.0, 130.81, 98.0]  # A2 A2 C3 G2, audible on phones
     random.seed(7)
     frames = bytearray()
+    step_len = beat / 2
     for i in range(n):
         t = i / sr
         bar = int(t / (beat * 4)) % 4
         bt = t % beat
-        env = math.exp(-bt * 6)
-        bass = math.sin(2 * math.pi * bass_notes[bar] * t) * 0.55 * env
-        kick = math.sin(2 * math.pi * (120 - 70 * min(bt * 8, 1)) * bt) * 0.7 * math.exp(-bt * 18)
-        hat_t = t % (beat / 2)
-        hat = (random.random() * 2 - 1) * 0.12 * math.exp(-hat_t * 90) if hat_t < 0.05 else 0.0
-        cow = math.sin(2 * math.pi * 587 * t) * 0.06 * math.exp(-(t % (beat * 2)) * 10)
-        v = max(-1.0, min(1.0, bass + kick + hat + cow))
-        frames += struct.pack("<h", int(v * 32767))
+        step = int(t / step_len) % 16
+        st = t % step_len
+        # cowbell: two detuned partials, long decay, main audible element
+        f = melody[step]
+        cow = 0.0
+        if f:
+            env = math.exp(-st * 7)
+            cow = (math.sin(2 * math.pi * f * t) * 0.34 +
+                   math.sin(2 * math.pi * f * 1.51 * t) * 0.18) * env
+        bass = math.sin(2 * math.pi * bass_notes[bar] * t) * 0.42 * math.exp(-bt * 4)
+        kick = math.sin(2 * math.pi * (130 - 75 * min(bt * 8, 1)) * bt) * 0.55 * math.exp(-bt * 16)
+        hat = (random.random() * 2 - 1) * 0.025 * math.exp(-st * 120) if st < 0.03 else 0.0
+        v = max(-1.0, min(1.0, cow + bass + kick + hat))
+        frames += struct.pack("<hh", int(v * 32767), int(v * 32767))
     with wave.open(path, "wb") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(sr)
         wf.writeframes(bytes(frames))
     return path
 
@@ -341,9 +351,9 @@ def main():
             esc = music.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
             audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
                      f"aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[dlg][sc]"
-                     f";amovie='{esc}',atrim=0:{dur:.2f},volume=0.55,"
+                     f";amovie='{esc}',atrim=0:{dur:.2f},volume=0.85,"
                      f"aformat=sample_rates=48000:channel_layouts=stereo[mus]"
-                     f";[mus][sc]sidechaincompress=threshold=0.02:ratio=12:attack=5:release=250[duck]"
+                     f";[mus][sc]sidechaincompress=threshold=0.08:ratio=4:attack=5:release=250[duck]"
                      f";[dlg][duck]amix=inputs=2:duration=first:normalize=0,"
                      f"alimiter=limit=0.89,afade=t=in:st=0:d=0.01,"
                      f"afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
