@@ -29,6 +29,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-color-emoji fonts-dejavu-core
           pip install pillow
+          # JOYBOY v3 stack (optional pieces must never break the render:
+          # face_track.py falls back to clips.json focus_x when missing)
+          pip install "mediapipe==0.10.14" opencv-python-headless || true
+          pip install scenedetect auto-editor librosa faster-whisper || true
 
       - name: Preview then render
         run: |
