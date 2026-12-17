@@ -156,41 +156,6 @@ def make_pill(text, path):
     img.save(path)
     return path
 
-def make_phonk(path, dur, bpm=140):
-    """Synthesized license-free phonk loop: cowbell melody + 808 + kick, soft hats."""
-    import math, random, struct, wave
-    sr = 48000
-    n = int(sr * dur)
-    beat = 60.0 / bpm
-    # A minor cowbell melody, 16 steps (Hz), 0 = rest
-    melody = [440, 0, 523.25, 0, 659.25, 0, 523.25, 440,
-              392, 0, 440, 0, 523.25, 0, 587.33, 523.25]
-    bass_notes = [110.0, 110.0, 130.81, 98.0]  # A2 A2 C3 G2, audible on phones
-    random.seed(7)
-    frames = bytearray()
-    step_len = beat / 2
-    for i in range(n):
-        t = i / sr
-        bar = int(t / (beat * 4)) % 4
-        bt = t % beat
-        step = int(t / step_len) % 16
-        st = t % step_len
-        # cowbell: two detuned partials, long decay, main audible element
-        f = melody[step]
-        cow = 0.0
-        if f:
-            env = math.exp(-st * 7)
-            cow = (math.sin(2 * math.pi * f * t) * 0.34 +
-                   math.sin(2 * math.pi * f * 1.51 * t) * 0.18) * env
-        bass = math.sin(2 * math.pi * bass_notes[bar] * t) * 0.42 * math.exp(-bt * 4)
-        kick = math.sin(2 * math.pi * (130 - 75 * min(bt * 8, 1)) * bt) * 0.55 * math.exp(-bt * 16)
-        hat = (random.random() * 2 - 1) * 0.025 * math.exp(-st * 120) if st < 0.03 else 0.0
-        v = max(-1.0, min(1.0, cow + bass + kick + hat))
-        frames += struct.pack("<hh", int(v * 32767), int(v * 32767))
-    with wave.open(path, "wb") as wf:
-        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(sr)
-        wf.writeframes(bytes(frames))
-    return path
 
 def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None):
     mode = clip.get("reframe", "crop")
@@ -298,28 +263,14 @@ def main():
         if words or clip.get("hook") or style.get("watermark") or clip.get("watermark"):
             build_ass(clip, words, style, tmp_ass)
             ass_path = os.path.abspath(tmp_ass)
-        if style.get("joyboy_v3"):
-            # MediaPipe face tracking (scripts/face_track.py); fallback keeps
-            # the focus_x from clips.json when detection is unavailable.
-            try:
-                ft = os.path.join(os.path.dirname(os.path.abspath(__file__)), "face_track.py")
-                r = subprocess.run([sys.executable, ft, video,
-                                    str(clip["start"]), str(clip["end"])],
-                                   capture_output=True, text=True, timeout=300)
-                info = json.loads(r.stdout.strip().splitlines()[-1])
-                if info.get("focus_x") is not None:
-                    clip = dict(clip, focus_x=max(0.15, min(0.85, float(info["focus_x"]))))
-                    print(f"face_track {cid}: focus_x={clip['focus_x']:.2f} {info}")
-            except Exception as e:
-                print(f"face_track {cid}: fallback focus_x ({e})", file=sys.stderr)
         pill_path = None
-        wm_text = style.get("watermark") or clip.get("watermark")
-        if wm_text:
-            pill_path = os.path.abspath(os.path.join(a.out, ".pill.png"))
-            label = str(wm_text)
+        wm = clip.get("watermark") or style.get("watermark")
+        if wm:
+            pill_text = wm
             if style.get("joyboy_v3") and style.get("handle"):
-                label = f"{label}  {style['handle']}"
-            make_pill(label, pill_path)
+                pill_text = f"{wm}  {style['handle']}"
+            pill_path = os.path.abspath(os.path.join(a.out, f".pill-{cid}.png"))
+            make_pill(pill_text, pill_path)
         vf = video_filter(clip, sw, sh, ass_path, style, pill_path)
 
         if a.preview:
@@ -345,21 +296,10 @@ def main():
 
         out_file = os.path.join(a.out, f"clip-{cid}.mp4")
         preset = "slow" if a.best else "medium"
-        if style.get("joyboy_v3"):
-            music = os.path.abspath(os.path.join(a.out, ".phonk.wav"))
-            make_phonk(music, dur + 0.1)
-            esc = music.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
-            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
-                     f"aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[dlg][sc]"
-                     f";amovie='{esc}',atrim=0:{dur:.2f},volume=0.85,"
-                     f"aformat=sample_rates=48000:channel_layouts=stereo[mus]"
-                     f";[mus][sc]sidechaincompress=threshold=0.08:ratio=4:attack=5:release=250[duck]"
-                     f";[dlg][duck]amix=inputs=2:duration=first:normalize=0,"
-                     f"alimiter=limit=0.89,afade=t=in:st=0:d=0.01,"
-                     f"afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
-        else:
-            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
-                     f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
+        # No background music in any style (papa, 17 Dec 2026): original
+        # dialogue only, loudness-normalized.
+        audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
+                 f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
         run(["ffmpeg", "-y", "-ss", str(clip["start"]), "-i", video,
              "-filter_complex", vf + audio,
              "-map", "[vout]", "-map", "[aout]", "-t", str(dur),
