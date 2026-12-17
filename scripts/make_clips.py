@@ -9,6 +9,11 @@ Usage:
 Captions are built from the transcript's word timings into an ASS file and
 burned with ffmpeg's ass filter (libass). Without a transcript, only the
 hook line is drawn. See references/output-specs.md for the clips.json format.
+
+Multi-source batch projects: a clip may carry its own "source" (video file,
+relative to clips.json) and its own "transcript" (path to a word-timings
+JSON, relative to clips.json) or embedded "words" list. Clips without them
+fall back to the top-level "video" and the --transcript argument.
 """
 import argparse, json, os, re, subprocess, sys
 
@@ -133,6 +138,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def make_pill(text, path):
     from PIL import Image, ImageDraw, ImageFont
+    has_tree = "🎄" in text
     label = text.replace("🎄", "").strip()
     font = None
     for fp in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
@@ -142,22 +148,22 @@ def make_pill(text, path):
         font = ImageFont.load_default()
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     tw = tmp.textlength(label, font=font)
-    w, h = int(tw + 150), 92
+    w, h = int(tw + (150 if has_tree else 70)), 92
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius=46, fill=(25, 25, 25, 235))
-    # little Christmas tree
-    cx = 52
+    # little Christmas tree (Freecash pill only)
+    cx = 52 if has_tree else -100
     d.polygon([(cx, 14), (cx - 24, 52), (cx + 24, 52)], fill=(34, 160, 70, 255))
     d.polygon([(cx, 34), (cx - 28, 72), (cx + 28, 72)], fill=(28, 140, 60, 255))
     d.rectangle([cx - 5, 72, cx + 5, 84], fill=(120, 72, 30, 255))
     d.ellipse([cx - 6, 6, cx + 6, 18], fill=(255, 210, 60, 255))
-    d.text((96, h / 2), label, font=font, fill=(255, 255, 255, 255), anchor="lm")
+    d.text(((96 if has_tree else 36), h / 2), label, font=font, fill=(255, 255, 255, 255), anchor="lm")
     img.save(path)
     return path
 
 
-def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None):
+def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=None):
     mode = clip.get("reframe", "crop")
     focus = float(clip.get("focus_x", 0.5))
     if style and style.get("joyboy_v3"):
@@ -179,6 +185,14 @@ def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None):
             esc = pill_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
             vf += f";movie='{esc}',scale=iw*0.62:-1[pill];[{base}][pill]overlay=(W-w)/2:196[pilled]"
             base = "pilled"
+        if logo_path:
+            # Campaign logo/banner PNG, undistorted, full duration, in the
+            # blurred bottom zone so it never covers faces/subject.
+            esc = logo_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+            lw = int((style or {}).get("logo_w", 920))
+            ly = int((style or {}).get("logo_y", 1620))
+            vf += f";movie='{esc}',scale={lw}:-1[logo];[{base}][logo]overlay=(W-w)/2:{ly}[logoed]"
+            base = "logoed"
         if ass_path:
             esc = ass_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
             vf += f";[{base}]ass='{esc}'[vout]"
@@ -241,27 +255,46 @@ def main():
 
     base = os.path.dirname(os.path.abspath(a.clips))
     spec = json.load(open(a.clips, encoding="utf-8"))
-    video = spec["video"]
-    if not os.path.isabs(video):
-        video = os.path.join(base, video)
+
+    def resolve(p):
+        return p if os.path.isabs(p) else os.path.join(base, p)
+
+    video = resolve(spec["video"]) if spec.get("video") else None
     style = spec.get("style", {})
     words = []
     if a.transcript and os.path.exists(a.transcript):
         words = json.load(open(a.transcript, encoding="utf-8")).get("words", [])
     os.makedirs(a.out, exist_ok=True)
-    sw, sh, fps = probe(video)
-    manifest = {"source": os.path.basename(video), "clips": []}
+    probe_cache = {}
+
+    def probe_cached(path):
+        if path not in probe_cache:
+            probe_cache[path] = probe(path)
+        return probe_cache[path]
+
+    manifest = {"source": os.path.basename(video) if video else "multi-source", "clips": []}
     previews = []
 
     for clip in spec["clips"]:
         cid = str(clip["id"])
         if a.only and cid != a.only:
             continue
+        clip_video = resolve(clip["source"]) if clip.get("source") else video
+        if not clip_video:
+            raise SystemExit(f"clip {cid}: no source and no top-level video")
+        sw, sh, fps = probe_cached(clip_video)
+        if clip.get("words") is not None:
+            clip_words = clip["words"]
+        elif clip.get("transcript"):
+            tp = resolve(clip["transcript"])
+            clip_words = json.load(open(tp, encoding="utf-8")).get("words", []) if os.path.exists(tp) else []
+        else:
+            clip_words = words
         dur = float(clip["end"]) - float(clip["start"])
         ass_path = None
         tmp_ass = os.path.join(a.out, f".clip-{cid}.ass")
-        if words or clip.get("hook") or style.get("watermark") or clip.get("watermark"):
-            build_ass(clip, words, style, tmp_ass)
+        if clip_words or clip.get("hook") or style.get("watermark") or clip.get("watermark"):
+            build_ass(clip, clip_words, style, tmp_ass)
             ass_path = os.path.abspath(tmp_ass)
         pill_path = None
         wm = clip.get("watermark") or style.get("watermark")
@@ -271,13 +304,17 @@ def main():
                 pill_text = f"{wm}  {style['handle']}"
             pill_path = os.path.abspath(os.path.join(a.out, f".pill-{cid}.png"))
             make_pill(pill_text, pill_path)
-        vf = video_filter(clip, sw, sh, ass_path, style, pill_path)
+        logo_path = None
+        if style.get("logo_file"):
+            lp = style["logo_file"]
+            logo_path = os.path.abspath(lp if os.path.isabs(lp) else os.path.join(base, lp))
+        vf = video_filter(clip, sw, sh, ass_path, style, pill_path, logo_path)
 
         if a.preview:
             frames = []
             for j, frac in enumerate([0.05, 0.5, 0.95]):
                 fp = os.path.join(a.out, f".prev-{cid}-{j}.jpg")
-                run(["ffmpeg", "-y", "-ss", str(clip["start"] + dur * frac), "-i", video,
+                run(["ffmpeg", "-y", "-ss", str(clip["start"] + dur * frac), "-i", clip_video,
                      "-filter_complex", vf + ";[vout]scale=360:640[vprev]",
                      "-map", "[vprev]", "-frames:v", "1", fp])
                 frames.append(fp)
@@ -300,7 +337,7 @@ def main():
         # dialogue only, loudness-normalized.
         audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
                  f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
-        run(["ffmpeg", "-y", "-ss", str(clip["start"]), "-i", video,
+        run(["ffmpeg", "-y", "-ss", str(clip["start"]), "-i", clip_video,
              "-filter_complex", vf + audio,
              "-map", "[vout]", "-map", "[aout]", "-t", str(dur),
              "-c:v", "libx264", "-profile:v", "high", "-preset", preset, "-crf", "18",
@@ -318,7 +355,8 @@ def main():
         if dur > 60:
             warnings.append("clip is over 60 seconds - keep at 60 or less when any music or footage is not the user's own")
         manifest["clips"].append({
-            "id": cid, "file": os.path.basename(out_file), "duration_s": round(dur, 1),
+            "id": cid, "file": os.path.basename(out_file), "source": os.path.basename(clip_video),
+            "duration_s": round(dur, 1),
             "size_bytes": os.path.getsize(out_file), "hook": clip.get("hook", ""),
             "title": clip.get("title", ""), "caption": clip.get("caption", ""),
             "warnings": warnings})
