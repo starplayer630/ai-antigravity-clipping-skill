@@ -52,12 +52,35 @@ Style: Hook,DejaVu Sans,58,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,
 Style: Wm,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H80222222,&H80222222,-1,0,0,0,100,100,0,0,3,16,0,8,60,60,170,1
 Style: CapK,DejaVu Sans,76,&H0000FFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,2,60,60,500,1
 Style: HookBig,DejaVu Sans,72,&H0000FFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,8,0,8,60,60,350,1
+Style: JoyHook,DejaVu Sans,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,3,26,0,8,40,40,36,1
+Style: JoyCap,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
+Style: JoyCapY,DejaVu Sans,96,&H0000FFE8,&H0000FFE8,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = []
     dur = clip["end"] - clip["start"]
+    if style.get("joyboy_v3"):
+        # JOYBOY v3: persistent top hook bar + one-word center pop captions
+        hook = (clip.get("hook") or "").upper().replace("{", "").replace("}", "")
+        if hook:
+            events.append(f"Dialogue: 2,{ass_time(0)},{ass_time(dur)},JoyHook,,0,0,0,,{hook}")
+        cw = [w for w in words if w["end"] > clip["start"] and w["start"] < clip["end"]]
+        for i, w in enumerate(cw):
+            txt = w["word"].strip().strip(".,!?").upper().replace("\\", "").replace("{", "").replace("}", "")
+            if not txt:
+                continue
+            start = max(0.0, w["start"] - clip["start"])
+            end = max(start + 0.12, w["end"] - clip["start"])
+            if i + 1 < len(cw):
+                end = min(end, max(start + 0.12, cw[i + 1]["start"] - clip["start"]))
+            sty = "JoyCapY" if i % 2 else "JoyCap"
+            pop = r"{\fscx55\fscy55\t(0,110,\fscx118\fscy118)\t(110,210,\fscx100\fscy100)}"
+            events.append(f"Dialogue: 1,{ass_time(start)},{ass_time(end)},{sty},,0,0,0,,{pop}{txt}")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(header + "\n".join(events) + "\n")
+        return
     # word groups inside this clip
     cw = [w for w in words if w["end"] > clip["start"] and w["start"] < clip["end"]]
     groups, cur = [], []
@@ -133,9 +156,60 @@ def make_pill(text, path):
     img.save(path)
     return path
 
+def make_phonk(path, dur, bpm=140):
+    """Synthesized license-free phonk-ish loop: sub bass + kick + hats."""
+    import math, random, struct, wave
+    sr = 48000
+    n = int(sr * dur)
+    beat = 60.0 / bpm
+    bass_notes = [55.0, 55.0, 65.41, 49.0]  # A1 A1 C2 G1
+    random.seed(7)
+    frames = bytearray()
+    for i in range(n):
+        t = i / sr
+        bar = int(t / (beat * 4)) % 4
+        bt = t % beat
+        env = math.exp(-bt * 6)
+        bass = math.sin(2 * math.pi * bass_notes[bar] * t) * 0.55 * env
+        kick = math.sin(2 * math.pi * (120 - 70 * min(bt * 8, 1)) * bt) * 0.7 * math.exp(-bt * 18)
+        hat_t = t % (beat / 2)
+        hat = (random.random() * 2 - 1) * 0.12 * math.exp(-hat_t * 90) if hat_t < 0.05 else 0.0
+        cow = math.sin(2 * math.pi * 587 * t) * 0.06 * math.exp(-(t % (beat * 2)) * 10)
+        v = max(-1.0, min(1.0, bass + kick + hat + cow))
+        frames += struct.pack("<h", int(v * 32767))
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        wf.writeframes(bytes(frames))
+    return path
+
 def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None):
     mode = clip.get("reframe", "crop")
     focus = float(clip.get("focus_x", 0.5))
+    if style and style.get("joyboy_v3"):
+        # blurred same-video background; foreground cropped so the source
+        # livestream overlay (bottom strip) falls outside the foreground,
+        # face kept whole with headroom, slow zoom-out over first 5s.
+        cw = int(min(sw, sh * 0.81)); cw -= cw % 2
+        ch = int(sh * 0.80); ch -= ch % 2
+        x = int(max(0, min(sw - cw, focus * sw - cw / 2)))
+        vf = (f"[0:v]split=2[bg][fg];"
+              f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"gblur=sigma=45,eq=brightness=-0.18[bg2];"
+              f"[fg]crop={cw}:{ch}:{x}:0,"
+              f"scale=w='trunc(1080*(1.18-0.18*min(t\\,5)/5)/2)*2':h=1330:eval=frame,"
+              f"crop=1080:1330:(iw-1080)*{focus}:(ih-1330)/2[fg2];"
+              f"[bg2][fg2]overlay=(W-w)/2:330[base]")
+        base = "base"
+        if pill_path:
+            esc = pill_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+            vf += f";movie='{esc}',scale=iw*0.62:-1[pill];[{base}][pill]overlay=(W-w)/2:196[pilled]"
+            base = "pilled"
+        if ass_path:
+            esc = ass_path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+            vf += f";[{base}]ass='{esc}'[vout]"
+        else:
+            vf += f";[{base}]null[vout]"
+        return vf
     if mode == "fit":
         vf = (f"[0:v]split=2[bg][fg];"
               f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
@@ -214,11 +288,28 @@ def main():
         if words or clip.get("hook") or style.get("watermark") or clip.get("watermark"):
             build_ass(clip, words, style, tmp_ass)
             ass_path = os.path.abspath(tmp_ass)
+        if style.get("joyboy_v3"):
+            # MediaPipe face tracking (scripts/face_track.py); fallback keeps
+            # the focus_x from clips.json when detection is unavailable.
+            try:
+                ft = os.path.join(os.path.dirname(os.path.abspath(__file__)), "face_track.py")
+                r = subprocess.run([sys.executable, ft, video,
+                                    str(clip["start"]), str(clip["end"])],
+                                   capture_output=True, text=True, timeout=300)
+                info = json.loads(r.stdout.strip().splitlines()[-1])
+                if info.get("focus_x") is not None:
+                    clip = dict(clip, focus_x=max(0.15, min(0.85, float(info["focus_x"]))))
+                    print(f"face_track {cid}: focus_x={clip['focus_x']:.2f} {info}")
+            except Exception as e:
+                print(f"face_track {cid}: fallback focus_x ({e})", file=sys.stderr)
         pill_path = None
         wm_text = style.get("watermark") or clip.get("watermark")
         if wm_text:
             pill_path = os.path.abspath(os.path.join(a.out, ".pill.png"))
-            make_pill(str(wm_text), pill_path)
+            label = str(wm_text)
+            if style.get("joyboy_v3") and style.get("handle"):
+                label = f"{label}  {style['handle']}"
+            make_pill(label, pill_path)
         vf = video_filter(clip, sw, sh, ass_path, style, pill_path)
 
         if a.preview:
@@ -244,9 +335,21 @@ def main():
 
         out_file = os.path.join(a.out, f"clip-{cid}.mp4")
         preset = "slow" if a.best else "medium"
+        if style.get("joyboy_v3"):
+            music = os.path.abspath(os.path.join(a.out, ".phonk.wav"))
+            make_phonk(music, dur + 0.1)
+            esc = music.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,asplit=2[dlg][sc]"
+                     f";amovie='{esc}',atrim=0:{dur:.2f},volume=0.55[mus]"
+                     f";[mus][sc]sidechaincompress=threshold=0.02:ratio=12:attack=5:release=250[duck]"
+                     f";[dlg][duck]amix=inputs=2:duration=first:normalize=0,"
+                     f"alimiter=limit=0.89,afade=t=in:st=0:d=0.01,"
+                     f"afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
+        else:
+            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
+                     f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
         run(["ffmpeg", "-y", "-ss", str(clip["start"]), "-i", video,
-             "-filter_complex", vf + f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
-             f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]",
+             "-filter_complex", vf + audio,
              "-map", "[vout]", "-map", "[aout]", "-t", str(dur),
              "-c:v", "libx264", "-profile:v", "high", "-preset", preset, "-crf", "18",
              "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-ar", "48000",
@@ -256,6 +359,8 @@ def main():
         run(["ffmpeg", "-y", "-ss", "1", "-i", out_file, "-frames:v", "1", "-vf", "scale=270:480", fp])
         previews.append(fp)
         warnings = []
+        if style.get("joyboy_v3") and not 14 <= dur <= 20:
+            warnings.append("JOYBOY v3 duration outside 14-20 seconds")
         if dur < 15:
             warnings.append("clip is under 15 seconds")
         if dur > 60:
