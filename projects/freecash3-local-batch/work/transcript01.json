@@ -1,0 +1,234 @@
+{
+ "words": [
+  {
+   "word": "for",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "word": "the",
+   "start": 0.38,
+   "end": 1.76
+  },
+  {
+   "word": "next",
+   "start": 1.76,
+   "end": 1.96
+  },
+  {
+   "word": "24",
+   "start": 1.96,
+   "end": 2.38
+  },
+  {
+   "word": "days.",
+   "start": 2.38,
+   "end": 2.64
+  },
+  {
+   "word": "So",
+   "start": 3.0,
+   "end": 3.0
+  },
+  {
+   "word": "whenever",
+   "start": 3.0,
+   "end": 3.4
+  },
+  {
+   "word": "you're",
+   "start": 3.4,
+   "end": 3.8
+  },
+  {
+   "word": "at",
+   "start": 3.8,
+   "end": 4.28
+  },
+  {
+   "word": "home,",
+   "start": 4.28,
+   "end": 4.58
+  },
+  {
+   "word": "you're",
+   "start": 4.94,
+   "end": 5.06
+  },
+  {
+   "word": "bored",
+   "start": 5.06,
+   "end": 5.36
+  },
+  {
+   "word": "or",
+   "start": 5.36,
+   "end": 5.66
+  },
+  {
+   "word": "whatever,",
+   "start": 5.66,
+   "end": 5.92
+  },
+  {
+   "word": "you",
+   "start": 6.22,
+   "end": 6.48
+  },
+  {
+   "word": "can",
+   "start": 6.48,
+   "end": 6.6
+  },
+  {
+   "word": "tune",
+   "start": 6.6,
+   "end": 6.8
+  },
+  {
+   "word": "in,",
+   "start": 6.8,
+   "end": 7.02
+  },
+  {
+   "word": "watch",
+   "start": 7.86,
+   "end": 8.38
+  },
+  {
+   "word": "us",
+   "start": 8.38,
+   "end": 8.7
+  },
+  {
+   "word": "do",
+   "start": 8.7,
+   "end": 9.2
+  },
+  {
+   "word": "funny",
+   "start": 9.2,
+   "end": 9.64
+  },
+  {
+   "word": "stuff.",
+   "start": 9.64,
+   "end": 9.96
+  },
+  {
+   "word": "I",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "word": "hope",
+   "start": 10.72,
+   "end": 10.98
+  },
+  {
+   "word": "you",
+   "start": 10.98,
+   "end": 11.14
+  },
+  {
+   "word": "enjoy",
+   "start": 11.14,
+   "end": 11.38
+  },
+  {
+   "word": "it.",
+   "start": 11.38,
+   "end": 11.54
+  },
+  {
+   "word": "We",
+   "start": 11.74,
+   "end": 11.82
+  },
+  {
+   "word": "are",
+   "start": 11.82,
+   "end": 11.92
+  },
+  {
+   "word": "putting",
+   "start": 11.92,
+   "end": 12.1
+  },
+  {
+   "word": "so",
+   "start": 12.1,
+   "end": 12.36
+  },
+  {
+   "word": "much",
+   "start": 12.36,
+   "end": 12.56
+  },
+  {
+   "word": "effort",
+   "start": 12.56,
+   "end": 12.76
+  },
+  {
+   "word": "into",
+   "start": 12.76,
+   "end": 13.06
+  },
+  {
+   "word": "this.",
+   "start": 13.06,
+   "end": 13.32
+  },
+  {
+   "word": "So",
+   "start": 14.28,
+   "end": 14.28
+  },
+  {
+   "word": "yeah,",
+   "start": 14.28,
+   "end": 14.98
+  },
+  {
+   "word": "I",
+   "start": 15.06,
+   "end": 15.08
+  },
+  {
+   "word": "hope",
+   "start": 15.08,
+   "end": 15.16
+  },
+  {
+   "word": "you",
+   "start": 15.16,
+   "end": 15.3
+  },
+  {
+   "word": "enjoy",
+   "start": 15.3,
+   "end": 15.54
+  },
+  {
+   "word": "it.",
+   "start": 15.54,
+   "end": 15.7
+  },
+  {
+   "word": "Here's",
+   "start": 15.92,
+   "end": 16.2
+  },
+  {
+   "word": "Santa.",
+   "start": 16.2,
+   "end": 16.4
+  },
+  {
+   "word": "What?",
+   "start": 17.18,
+   "end": 17.4
+  }
+ ]
+}
