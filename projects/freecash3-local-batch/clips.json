@@ -1,0 +1,89 @@
+{
+ "video": "source01.mp4",
+ "style": {
+  "joyboy_v3": true,
+  "watermark": "🎄 Freecash Christmas Express",
+  "handle": "@ClipperAdel",
+  "accent": "#E8FF00"
+ },
+ "clips": [
+  {
+   "id": "freecash3-max-message",
+   "start": 0,
+   "end": 17.6,
+   "hook": "MAX HAS A MESSAGE",
+   "title": "Max Had a Message for Everyone Watching",
+   "caption": "Benji and Max are on the road for Freecash Christmas Express, 24 cities in 24 days with a $100,000 prize pool. Watch the livestream and cheer the crew on! #freecash #christmasexpress",
+   "focus_x": 0.45,
+   "reframe": "crop",
+   "tighten": false,
+   "source": "source01.mp4",
+   "transcript": "work/transcript01.json"
+  },
+  {
+   "id": "freecash3-santa-following",
+   "start": 0,
+   "end": 14.4,
+   "hook": "WHY IS SANTA FOLLOWING ME?",
+   "title": "Santa Kept Following the Camera Crew",
+   "caption": "Benji and Max are on the road for Freecash Christmas Express, 24 cities in 24 days with a $100,000 prize pool. Watch the livestream and cheer the crew on! #freecash #christmasexpress",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "tighten": false,
+   "source": "source02.mp4",
+   "transcript": "work/transcript02.json"
+  },
+  {
+   "id": "freecash3-boa-buddy",
+   "start": 0,
+   "end": 17.0,
+   "hook": "SANTA MET A BOA",
+   "title": "Santa Asked the Boa a Question",
+   "caption": "Benji and Max are on the road for Freecash Christmas Express, 24 cities in 24 days with a $100,000 prize pool. Watch the livestream and cheer the crew on! #freecash #christmasexpress",
+   "focus_x": 0.5,
+   "reframe": "fit",
+   "tighten": false,
+   "source": "source03.mp4",
+   "transcript": "work/transcript03.json"
+  },
+  {
+   "id": "freecash3-birthday",
+   "start": 0,
+   "end": 17.1,
+   "hook": "HE FORGOT THE BIRTHDAY?",
+   "title": "The Birthday Argument in the RV",
+   "caption": "Benji and Max are on the road for Freecash Christmas Express, 24 cities in 24 days with a $100,000 prize pool. Watch the livestream and cheer the crew on! #freecash #christmasexpress",
+   "focus_x": 0.68,
+   "reframe": "crop",
+   "tighten": false,
+   "source": "source04.mp4",
+   "transcript": "work/transcript04.json"
+  },
+  {
+   "id": "freecash3-santa-twin",
+   "start": 0,
+   "end": 14.2,
+   "hook": "SANTA FOUND HIS TWIN",
+   "title": "Santa Found Someone Who Looks Like Him",
+   "caption": "Benji and Max are on the road for Freecash Christmas Express, 24 cities in 24 days with a $100,000 prize pool. Watch the livestream and cheer the crew on! #freecash #christmasexpress",
+   "focus_x": 0.32,
+   "reframe": "crop",
+   "tighten": false,
+   "source": "source05.mp4",
+   "transcript": "work/transcript05.json"
+  },
+  {
+   "id": "freecash3-tape-mic",
+   "start": 0,
+   "end": 15.15,
+   "hook": "THE TAPE WAS WRONG",
+   "title": "Gift Wrapping Hit a Microphone Problem",
+   "caption": "Benji and Max are on the road for Freecash Christmas Express, 24 cities in 24 days with a $100,000 prize pool. Watch the livestream and cheer the crew on! #freecash #christmasexpress",
+   "focus_x": 0.5,
+   "reframe": "fit",
+   "tighten": false,
+   "source": "source06.mp4",
+   "transcript": "work/transcript06.json"
+  }
+ ]
+}
