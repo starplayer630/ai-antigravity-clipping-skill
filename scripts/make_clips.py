@@ -64,7 +64,7 @@ Style: JoyCapY,DejaVu Sans,96,&H0000FFE8,&H0000FFE8,&H00000000,&H00000000,-1,0,0
 Style: RerenderHook1,DejaVu Sans,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,78,100,0,0,1,9,4,5,40,40,0,1
 Style: RerenderHook2,DejaVu Sans,104,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,78,100,0,0,1,9,4,5,40,40,0,1
 Style: RerenderCap,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,12,3,5,50,50,0,1
-Style: RerenderCapNeon,DejaVu Sans,96,&H0000FFC8,&H0000FFC8,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,12,3,5,50,50,0,1
+Style: RerenderCapNeon,DejaVu Sans,96,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,12,3,5,50,50,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -89,7 +89,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     wds = hook.split()
                     cut = (len(wds) + 1) // 2
                     lines = [" ".join(wds[:cut]), " ".join(wds[cut:])] if len(wds) > 2 else [hook]
-        hook_end = min(dur, float(opts.get("hook_dur", style.get("hook_dur", 5.0))))
+        hook_end = min(dur, float(opts.get("hook_dur", style.get("hook_dur", style.get("hook_seconds", 5.0)))))
         for i, line in enumerate(lines[:2]):
             sty = "RerenderHook1" if i == 0 else "RerenderHook2"
             tag = r"{\an5\pos(540,%d)\fad(120,350)}" % (165 + i * 118)
@@ -217,10 +217,12 @@ def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=N
         # RERENDER v2: pre-crop donor overlay, bg blur+gradient, fg rapat, punch-in +14%
         opts = style.get("rerender_v2") if isinstance(style.get("rerender_v2"), dict) else {}
         dur = clip["end"] - clip["start"]
-        punch = float(opts.get("punch_at", style.get("punch_at", clip.get("punch_at", 20.0))))
+        punch_cfg = clip.get("punch_in") if isinstance(clip.get("punch_in"), dict) else {}
+        punch = float(opts.get("punch_at", style.get("punch_at", clip.get("punch_at", punch_cfg.get("at", 20.0)))))
+        zoom_amt = max(0.0, float(punch_cfg.get("scale", 1.14)) - 1.0)
         if punch >= dur:
             punch = max(0.0, dur - 3.85)
-        pre = opts.get("pre_crop") or style.get("pre_crop") or {}
+        pre = clip.get("source_crop") or opts.get("pre_crop") or style.get("pre_crop") or {}
         if not isinstance(pre, dict):
             pre = {}
         px = max(0, min(sw - 2, int(float(pre.get("x", 980)) * sw / 1920)))
@@ -231,10 +233,11 @@ def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=N
         ph -= ph % 2
         fw = int(pw * 0.74)
         fw -= fw % 2
-        fx = max(0, min(pw - fw, int(pw * 0.16)))
+        focus_x = clip.get("focus_x", style.get("focus_x"))
+        fx = max(0, min(pw - fw, int(float(focus_x) * sw - px - fw / 2))) if focus_x is not None else max(0, min(pw - fw, int(pw * 0.16)))
         fg_h = int(1080 * ph / fw)
         fg_h -= fg_h % 2
-        zoom = f"(1+0.14/(1+exp(-(t-{punch + 0.18:.2f})*10)))"
+        zoom = f"(1+{zoom_amt:.3f}/(1+exp(-(t-{punch + 0.18:.2f})*10)))"
         grad = "".join(f",drawbox=x=0:y={i * 38}:w=iw:h=38:color=black@{0.30 * (1 - i / 10):.3f}:t=fill" for i in range(10))
         grad += "".join(f",drawbox=x=0:y=ih-{(i + 1) * 38}:w=iw:h=38:color=black@{0.30 * (1 - i / 10):.3f}:t=fill" for i in range(10))
         esc_ass = ass_path.replace(chr(92), chr(92) * 2).replace(":", chr(92) + ":").replace("'", chr(92) + "'") if ass_path else ""
@@ -429,7 +432,7 @@ def main():
         # dialogue only, loudness-normalized.
         if style.get("rerender_v2"):
             # dialog loudnorm -14 LUFS tanpa musik + 1 pop sintesis ffmpeg di punchline
-            punch = float(rv_opts.get("punch_at", style.get("punch_at", clip.get("punch_at", 20.0))))
+            punch = float(rv_opts.get("sfx_pop_at", style.get("sfx_pop_at", rv_opts.get("punch_at", style.get("punch_at", clip.get("punch_at", 20.0))))))
             if punch >= dur:
                 punch = max(0.0, dur - 3.85)
             audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,aformat=channel_layouts=stereo[dlg];"
