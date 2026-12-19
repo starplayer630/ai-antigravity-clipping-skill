@@ -108,7 +108,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             key = txt.strip(".,!?$%")
             sty = "RerenderCapNeon" if key in keywords or any(ch.isdigit() for ch in txt) else "RerenderCap"
             fs = 124 if len(txt) <= 9 else max(80, int(1100 / len(txt)))
-            pop = (r"{\an5\pos(540,1410)\fs%d\fscx70\fscy70\bord7\shad3\3c&H00000000&\1c%s}" % (fs, r"&H0000E6FF&" if sty == "RerenderCapNeon" else r"&H00FFFFFF&") + r"\t(0,90,\fscx124\fscy124)\t(90,190,\fscx94\fscy94)\t(190,280,\fscx100\fscy100)}")
+            pop = (r"{\an5\pos(540,1410)\fs%d\fscx70\fscy70\bord7\shad3\3c&H00000000&\1c%s" % (fs, r"&H0000E6FF&" if sty == "RerenderCapNeon" else r"&H00FFFFFF&") + r"\t(0,90,\fscx124\fscy124)\t(90,190,\fscx94\fscy94)\t(190,280,\fscx100\fscy100)}")
             events.append(f"Dialogue: 5,{ass_time(start)},{ass_time(end)},{sty},,0,0,0,,{pop}{txt}")
         with open(path, "w", encoding="utf-8") as f:
             f.write(header + chr(10).join(events) + chr(10))
