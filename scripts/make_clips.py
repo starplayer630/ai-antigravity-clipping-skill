@@ -61,10 +61,10 @@ Style: JoyHook,DejaVu Sans,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0
 Style: JoyCap,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
 Style: JoyCapY,DejaVu Sans,96,&H0000FFE8,&H0000FFE8,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
 
-Style: RerenderHook1,DejaVu Sans,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,78,100,0,0,1,9,4,5,40,40,0,1
-Style: RerenderHook2,DejaVu Sans,104,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,78,100,0,0,1,9,4,5,40,40,0,1
-Style: RerenderCap,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,12,3,5,50,50,0,1
-Style: RerenderCapNeon,DejaVu Sans,96,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,12,3,5,50,50,0,1
+Style: RerenderHook1,DejaVu Sans,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,72,100,0,0,1,12,5,5,40,40,0,1
+Style: RerenderHook2,DejaVu Sans,118,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,72,100,0,0,1,12,5,5,40,40,0,1
+Style: RerenderCap,DejaVu Sans,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,14,6,5,50,50,0,1
+Style: RerenderCapNeon,DejaVu Sans,110,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,14,6,5,50,50,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -92,7 +92,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         hook_end = min(dur, float(opts.get("hook_dur", style.get("hook_dur", style.get("hook_seconds", 5.0)))))
         for i, line in enumerate(lines[:2]):
             sty = "RerenderHook1" if i == 0 else "RerenderHook2"
-            tag = r"{\an5\pos(540,%d)\fad(120,350)}" % (165 + i * 118)
+            tag = (r"{\an5\pos(540,%d)\fad(80,300)\bord12\shad5\3c&H000000&\alpha&H00&\1c%s}" % (205 + i * 115, r"&HFFFFFF&" if i == 0 else r"&H00E6FF&"))
             events.append(f"Dialogue: 3,{ass_time(0)},{ass_time(hook_end)},{sty},,0,0,0,,{tag}{line}")
         keywords = {str(k).upper().strip(".,!?") for k in (opts.get("caption_keywords") or style.get("caption_keywords") or clip.get("caption_keywords") or [])}
         keywords |= {"SANTA", "LAUNDRY", "WRONG", "FREECASH", "MONEY", "CASH", "FREE", "WIN", "WON", "PRIZE"}
@@ -101,14 +101,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             txt = w["word"].strip().strip(".,!?").upper().replace(chr(92), "").replace("{", "").replace("}", "")
             if not txt:
                 continue
-            start = max(0.0, w["start"] - clip["start"])
+            start = max(0.0, w["start"] - clip["start"] - 0.05)
             end = max(start + 0.12, w["end"] - clip["start"])
             if i + 1 < len(cw):
-                end = min(end, max(start + 0.12, cw[i + 1]["start"] - clip["start"]))
+                end = min(max(end, start + 0.45), max(start + 0.12, cw[i + 1]["start"] - clip["start"]))
             key = txt.strip(".,!?$%")
             sty = "RerenderCapNeon" if key in keywords or any(ch.isdigit() for ch in txt) else "RerenderCap"
-            fs = 96 if len(txt) <= 10 else max(62, int(960 / len(txt)))
-            pop = (r"{\an5\pos(540,1565)\fs%d\fscx55\fscy55" % fs) + r"\t(0,90,\fscx124\fscy124)\t(90,190,\fscx94\fscy94)\t(190,280,\fscx100\fscy100)}"
+            fs = 112 if len(txt) <= 9 else max(70, int(1000 / len(txt)))
+            pop = (r"{\an5\pos(540,1410)\fs%d\fscx70\fscy70\bord14\shad6\alpha&H00&" % fs) + r"\t(0,90,\fscx124\fscy124)\t(90,190,\fscx94\fscy94)\t(190,280,\fscx100\fscy100)}"
             events.append(f"Dialogue: 1,{ass_time(start)},{ass_time(end)},{sty},,0,0,0,,{pop}{txt}")
         with open(path, "w", encoding="utf-8") as f:
             f.write(header + chr(10).join(events) + chr(10))
@@ -230,8 +230,12 @@ def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=N
         pw = max(2, min(sw - px, int(float(pre.get("w", 940)) * sw / 1920)))
         ph = max(2, min(sh - py, int(float(pre.get("h", 700)) * sh / 1080)))
         pw -= pw % 2
+        # QA: buang overlay secret di atas sumber, geser crop ke bawah
+        top_trim = int(ph * 0.18)
+        py += top_trim
+        ph -= top_trim
         ph -= ph % 2
-        fw = int(pw * 0.74)
+        fw = int(ph * 0.82)
         fw -= fw % 2
         focus_x = clip.get("focus_x", style.get("focus_x"))
         fx = max(0, min(pw - fw, int(float(focus_x) * sw - px - fw / 2))) if focus_x is not None else max(0, min(pw - fw, int(pw * 0.16)))
