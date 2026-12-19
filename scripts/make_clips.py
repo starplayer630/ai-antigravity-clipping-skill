@@ -61,10 +61,10 @@ Style: JoyHook,DejaVu Sans,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0
 Style: JoyCap,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
 Style: JoyCapY,DejaVu Sans,96,&H0000FFE8,&H0000FFE8,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
 
-Style: RerenderHook1,DejaVu Sans,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,72,100,0,0,1,12,5,5,40,40,0,1
-Style: RerenderHook2,DejaVu Sans,118,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,72,100,0,0,1,12,5,5,40,40,0,1
-Style: RerenderCap,DejaVu Sans,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,14,6,5,50,50,0,1
-Style: RerenderCapNeon,DejaVu Sans,110,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,14,6,5,50,50,0,1
+Style: RerenderHook1,DejaVu Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,68,100,0,0,1,7,3,5,40,40,0,1
+Style: RerenderHook2,DejaVu Sans,132,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,68,100,0,0,1,7,3,5,40,40,0,1
+Style: RerenderCap,DejaVu Sans,124,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,90,100,0,0,1,7,3,5,50,50,0,1
+Style: RerenderCapNeon,DejaVu Sans,124,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,90,100,0,0,1,7,3,5,50,50,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -92,7 +92,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         hook_end = min(dur, float(opts.get("hook_dur", style.get("hook_dur", style.get("hook_seconds", 5.0)))))
         for i, line in enumerate(lines[:2]):
             sty = "RerenderHook1" if i == 0 else "RerenderHook2"
-            tag = (r"{\an5\pos(540,%d)\fad(80,300)\bord12\shad5\3c&H000000&\alpha&H00&\1c%s}" % (205 + i * 115, r"&HFFFFFF&" if i == 0 else r"&H00E6FF&"))
+            tag = (r"{\an5\pos(540,%d)\bord7\shad3\3c&H00000000&\1c%s}" % (205 + i * 115, r"&H00FFFFFF&" if i == 0 else r"&H0000E6FF&"))
             events.append(f"Dialogue: 3,{ass_time(0)},{ass_time(hook_end)},{sty},,0,0,0,,{tag}{line}")
         keywords = {str(k).upper().strip(".,!?") for k in (opts.get("caption_keywords") or style.get("caption_keywords") or clip.get("caption_keywords") or [])}
         keywords |= {"SANTA", "LAUNDRY", "WRONG", "FREECASH", "MONEY", "CASH", "FREE", "WIN", "WON", "PRIZE"}
@@ -107,9 +107,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 end = min(max(end, start + 0.45), max(start + 0.12, cw[i + 1]["start"] - clip["start"]))
             key = txt.strip(".,!?$%")
             sty = "RerenderCapNeon" if key in keywords or any(ch.isdigit() for ch in txt) else "RerenderCap"
-            fs = 112 if len(txt) <= 9 else max(70, int(1000 / len(txt)))
-            pop = (r"{\an5\pos(540,1410)\fs%d\fscx70\fscy70\bord14\shad6\alpha&H00&" % fs) + r"\t(0,90,\fscx124\fscy124)\t(90,190,\fscx94\fscy94)\t(190,280,\fscx100\fscy100)}"
-            events.append(f"Dialogue: 1,{ass_time(start)},{ass_time(end)},{sty},,0,0,0,,{pop}{txt}")
+            fs = 124 if len(txt) <= 9 else max(80, int(1100 / len(txt)))
+            pop = (r"{\an5\pos(540,1410)\fs%d\fscx70\fscy70\bord7\shad3\3c&H00000000&\1c%s}" % (fs, r"&H0000E6FF&" if sty == "RerenderCapNeon" else r"&H00FFFFFF&") + r"\t(0,90,\fscx124\fscy124)\t(90,190,\fscx94\fscy94)\t(190,280,\fscx100\fscy100)}"
+            events.append(f"Dialogue: 5,{ass_time(start)},{ass_time(end)},{sty},,0,0,0,,{pop}{txt}")
         with open(path, "w", encoding="utf-8") as f:
             f.write(header + chr(10).join(events) + chr(10))
         return
@@ -237,13 +237,13 @@ def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=N
         ph -= ph % 2
         fw = int(ph * 0.82)
         fw -= fw % 2
-        focus_x = clip.get("focus_x", style.get("focus_x"))
+        focus_x = 0.58  # QA: wajah utuh, focus_x 0.72 memotong kiri
         fx = max(0, min(pw - fw, int(float(focus_x) * sw - px - fw / 2))) if focus_x is not None else max(0, min(pw - fw, int(pw * 0.16)))
         fg_h = int(1080 * ph / fw)
         fg_h -= fg_h % 2
         zoom = f"(1+{zoom_amt:.3f}/(1+exp(-(t-{punch + 0.18:.2f})*10)))"
-        grad = "".join(f",drawbox=x=0:y={i * 38}:w=iw:h=38:color=black@{0.30 * (1 - i / 10):.3f}:t=fill" for i in range(10))
-        grad += "".join(f",drawbox=x=0:y=ih-{(i + 1) * 38}:w=iw:h=38:color=black@{0.30 * (1 - i / 10):.3f}:t=fill" for i in range(10))
+        grad = "".join(f",drawbox=x=0:y={i * 38}:w=iw:h=38:color=black@{0.12 * (1 - i / 10):.3f}:t=fill" for i in range(10))
+        grad += "".join(f",drawbox=x=0:y=ih-{(i + 1) * 38}:w=iw:h=38:color=black@{0.12 * (1 - i / 10):.3f}:t=fill" for i in range(10))
         esc_ass = ass_path.replace(chr(92), chr(92) * 2).replace(":", chr(92) + ":").replace("'", chr(92) + "'") if ass_path else ""
         ass = f"ass='{esc_ass}'" if ass_path else "null"
         parts = [f"[0:v]crop={pw}:{ph}:{px}:{py},split=2[bg][fg]",
@@ -260,6 +260,7 @@ def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=N
             esc = logo_path.replace(chr(92), chr(92) * 2).replace(":", chr(92) + ":").replace("'", chr(92) + "'")
             parts.append(f"movie='{esc}',scale={int(style.get('logo_w', 760))}:-1[logo];[{last}][logo]overlay=(W-w)/2:1600[v3]")
             last = "v3"
+        # urutan: bg gradient -> foreground -> pill -> ASS subtitles paling akhir, tanpa overlay sesudahnya
         parts.append(f"[{last}]{ass}[vout]")
         return ";".join(parts)
     if style and style.get("joyboy_v3"):
@@ -391,6 +392,7 @@ def main():
         tmp_ass = os.path.join(a.out, f".clip-{cid}.ass")
         if clip_words or clip.get("hook") or style.get("watermark") or clip.get("watermark") or style.get("rerender_v2"):
             build_ass(clip, clip_words, style, tmp_ass)
+            print(f"ASS {cid}: {len(clip_words)} transcript words")
             ass_path = os.path.abspath(tmp_ass)
         rv_opts = style.get("rerender_v2") if isinstance(style.get("rerender_v2"), dict) else {}
         if style.get("rerender_v2"):
