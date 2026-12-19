@@ -244,7 +244,7 @@ def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=N
         ass = f"ass='{esc_ass}'" if ass_path else "null"
         parts = [f"[0:v]crop={pw}:{ph}:{px}:{py},split=2[bg][fg]",
                  f"[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.25:saturation=0.72{grad}[bg2]",
-                 f"[fg]crop={fw}:{ph}:{fx}:0,eq=brightness=0.06:contrast=1.15:saturation=1.18,unsharp=5:5:0.6:5:5:0.0,scale=w='trunc(1080*{zoom}/2)*2':h='trunc({fg_h}*{zoom}/2)*2':eval=frame,crop=w=1080:h={fg_h}:x='(iw-1080)*0.58':y='(ih-{fg_h})*0.30':eval=frame[fg2]",
+                 f"[fg]crop={fw}:{ph}:{fx}:0,eq=brightness=0.06:contrast=1.15:saturation=1.18,unsharp=5:5:0.6:5:5:0.0,scale=w='trunc(1080*{zoom}/2)*2':h='trunc({fg_h}*{zoom}/2)*2':eval=frame,crop=w=1080:h={fg_h}:x='(iw-1080)*0.58':y='(ih-{fg_h})*0.30'[fg2]",
                  "[bg2][fg2]overlay=0:380[v1]"]
         last = "v1"
         if pill_path:
@@ -437,7 +437,7 @@ def main():
                 punch = max(0.0, dur - 3.85)
             audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,aformat=channel_layouts=stereo[dlg];"
                      f"aevalsrc=exprs='0.35*sin(2*PI*520*t)*exp(-20*t)':s=48000:d=0.3,pan=stereo|c0=c0|c1=c0,adelay={int(punch * 1000)}|{int(punch * 1000)}[pop];"
-                     f"[dlg][pop]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.89,"
+                     f"[dlg][pop]amix=inputs=2:duration=first:dropout_transition=0,volume=2.0,alimiter=limit=0.89,"
                      f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
         else:
             audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
