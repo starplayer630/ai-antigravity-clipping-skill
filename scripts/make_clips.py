@@ -61,11 +61,58 @@ Style: JoyHook,DejaVu Sans,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0
 Style: JoyCap,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
 Style: JoyCapY,DejaVu Sans,96,&H0000FFE8,&H0000FFE8,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,11,0,5,60,60,0,1
 
+Style: RerenderHook1,DejaVu Sans,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,78,100,0,0,1,9,4,5,40,40,0,1
+Style: RerenderHook2,DejaVu Sans,104,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,78,100,0,0,1,9,4,5,40,40,0,1
+Style: RerenderCap,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,12,3,5,50,50,0,1
+Style: RerenderCapNeon,DejaVu Sans,96,&H0000FFC8,&H0000FFC8,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,12,3,5,50,50,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = []
     dur = clip["end"] - clip["start"]
+    if style.get("rerender_v2"):
+        # RERENDER v2: hook dua baris 0-5s tanpa kotak + caption 1 kata spring pop
+        opts = style.get("rerender_v2") if isinstance(style.get("rerender_v2"), dict) else {}
+        raw_lines = opts.get("hook_lines") or style.get("hook_lines") or clip.get("hook_lines") or []
+        if isinstance(raw_lines, str):
+            raw_lines = re.split(r"[|\n]", raw_lines)
+        lines = [str(x).strip().upper().replace("{", "").replace("}", "") for x in raw_lines if str(x).strip()]
+        if not lines:
+            hook = (clip.get("hook") or opts.get("hook") or style.get("hook") or "").upper()
+            if "SANTA" in hook or not hook:
+                lines = ["SANTA'S LAUNDRY", "WENT VERY WRONG"]
+            else:
+                parts = [p.strip() for p in re.split(r"[|\n]", hook) if p.strip()]
+                if len(parts) >= 2:
+                    lines = parts[:2]
+                else:
+                    wds = hook.split()
+                    cut = (len(wds) + 1) // 2
+                    lines = [" ".join(wds[:cut]), " ".join(wds[cut:])] if len(wds) > 2 else [hook]
+        hook_end = min(dur, float(opts.get("hook_dur", style.get("hook_dur", 5.0))))
+        for i, line in enumerate(lines[:2]):
+            sty = "RerenderHook1" if i == 0 else "RerenderHook2"
+            tag = r"{\an5\pos(540,%d)\fad(120,350)}" % (165 + i * 118)
+            events.append(f"Dialogue: 3,{ass_time(0)},{ass_time(hook_end)},{sty},,0,0,0,,{tag}{line}")
+        keywords = {str(k).upper().strip(".,!?") for k in (opts.get("caption_keywords") or style.get("caption_keywords") or clip.get("caption_keywords") or [])}
+        keywords |= {"SANTA", "LAUNDRY", "WRONG", "FREECASH", "MONEY", "CASH", "FREE", "WIN", "WON", "PRIZE"}
+        cw = [w for w in words if w["end"] > clip["start"] and w["start"] < clip["end"]]
+        for i, w in enumerate(cw):
+            txt = w["word"].strip().strip(".,!?").upper().replace(chr(92), "").replace("{", "").replace("}", "")
+            if not txt:
+                continue
+            start = max(0.0, w["start"] - clip["start"])
+            end = max(start + 0.12, w["end"] - clip["start"])
+            if i + 1 < len(cw):
+                end = min(end, max(start + 0.12, cw[i + 1]["start"] - clip["start"]))
+            key = txt.strip(".,!?$%")
+            sty = "RerenderCapNeon" if key in keywords or any(ch.isdigit() for ch in txt) else "RerenderCap"
+            fs = 96 if len(txt) <= 10 else max(62, int(960 / len(txt)))
+            pop = (r"{\an5\pos(540,1565)\fs%d\fscx55\fscy55" % fs) + r"\t(0,90,\fscx124\fscy124)\t(90,190,\fscx94\fscy94)\t(190,280,\fscx100\fscy100)}"
+            events.append(f"Dialogue: 1,{ass_time(start)},{ass_time(end)},{sty},,0,0,0,,{pop}{txt}")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(header + chr(10).join(events) + chr(10))
+        return
     if style.get("joyboy_v3"):
         # JOYBOY v3: persistent top hook bar + one-word center pop captions
         hook = (clip.get("hook") or "").upper().replace("{", "").replace("}", "")
@@ -166,6 +213,48 @@ def make_pill(text, path):
 def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=None):
     mode = clip.get("reframe", "crop")
     focus = float(clip.get("focus_x", 0.5))
+    if style and style.get("rerender_v2"):
+        # RERENDER v2: pre-crop donor overlay, bg blur+gradient, fg rapat, punch-in +14%
+        opts = style.get("rerender_v2") if isinstance(style.get("rerender_v2"), dict) else {}
+        dur = clip["end"] - clip["start"]
+        punch = float(opts.get("punch_at", style.get("punch_at", clip.get("punch_at", 20.0))))
+        if punch >= dur:
+            punch = max(0.0, dur - 3.85)
+        pre = opts.get("pre_crop") or style.get("pre_crop") or {}
+        if not isinstance(pre, dict):
+            pre = {}
+        px = max(0, min(sw - 2, int(float(pre.get("x", 980)) * sw / 1920)))
+        py = max(0, min(sh - 2, int(float(pre.get("y", 80)) * sh / 1080)))
+        pw = max(2, min(sw - px, int(float(pre.get("w", 940)) * sw / 1920)))
+        ph = max(2, min(sh - py, int(float(pre.get("h", 700)) * sh / 1080)))
+        pw -= pw % 2
+        ph -= ph % 2
+        fw = int(pw * 0.74)
+        fw -= fw % 2
+        fx = max(0, min(pw - fw, int(pw * 0.16)))
+        fg_h = int(1080 * ph / fw)
+        fg_h -= fg_h % 2
+        zoom = f"(1+0.14/(1+exp(-(t-{punch + 0.18:.2f})*10)))"
+        grad = "".join(f",drawbox=x=0:y={i * 38}:w=iw:h=38:color=black@{0.30 * (1 - i / 10):.3f}:t=fill" for i in range(10))
+        grad += "".join(f",drawbox=x=0:y=ih-{(i + 1) * 38}:w=iw:h=38:color=black@{0.30 * (1 - i / 10):.3f}:t=fill" for i in range(10))
+        esc_ass = ass_path.replace(chr(92), chr(92) * 2).replace(":", chr(92) + ":").replace("'", chr(92) + "'") if ass_path else ""
+        ass = f"ass='{esc_ass}'" if ass_path else "null"
+        parts = [f"[0:v]crop={pw}:{ph}:{px}:{py},split=2[bg][fg]",
+                 f"[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.25:saturation=0.72{grad}[bg2]",
+                 f"[fg]crop={fw}:{ph}:{fx}:0,eq=brightness=0.06:contrast=1.15:saturation=1.18,unsharp=5:5:0.6:5:5:0.0,scale=w='trunc(1080*{zoom}/2)*2':h='trunc({fg_h}*{zoom}/2)*2':eval=frame,crop=w=1080:h={fg_h}:x='(iw-1080)*0.58':y='(ih-{fg_h})*0.30':eval=frame[fg2]",
+                 "[bg2][fg2]overlay=0:380[v1]"]
+        last = "v1"
+        if pill_path:
+            esc = pill_path.replace(chr(92), chr(92) * 2).replace(":", chr(92) + ":").replace("'", chr(92) + "'")
+            parts.append(f"movie='{esc}',scale=iw*0.58:-1[pill];[{last}][pill]overlay=(W-w)/2:1745[v2]")
+            last = "v2"
+        if logo_path:
+            idx = 2 if pill_path else 1
+            esc = logo_path.replace(chr(92), chr(92) * 2).replace(":", chr(92) + ":").replace("'", chr(92) + "'")
+            parts.append(f"movie='{esc}',scale={int(style.get('logo_w', 760))}:-1[logo];[{last}][logo]overlay=(W-w)/2:1600[v3]")
+            last = "v3"
+        parts.append(f"[{last}]{ass}[vout]")
+        return ";".join(parts)
     if style and style.get("joyboy_v3"):
         # blurred same-video background; foreground cropped so the source
         # livestream overlay (bottom strip) falls outside the foreground,
@@ -293,13 +382,16 @@ def main():
         dur = float(clip["end"]) - float(clip["start"])
         ass_path = None
         tmp_ass = os.path.join(a.out, f".clip-{cid}.ass")
-        if clip_words or clip.get("hook") or style.get("watermark") or clip.get("watermark"):
+        if clip_words or clip.get("hook") or style.get("watermark") or clip.get("watermark") or style.get("rerender_v2"):
             build_ass(clip, clip_words, style, tmp_ass)
             ass_path = os.path.abspath(tmp_ass)
+        rv_opts = style.get("rerender_v2") if isinstance(style.get("rerender_v2"), dict) else {}
+        if style.get("rerender_v2"):
+            pill_text = rv_opts.get("pill_text") or style.get("pill_text") or clip.get("pill_text") or "FREECASH • @ClipperAdel"
         pill_path = None
         wm = clip.get("watermark") or style.get("watermark")
-        if wm:
-            pill_text = wm
+        if wm or style.get("rerender_v2"):
+            pill_text = wm if wm and not style.get("rerender_v2") else pill_text
             if style.get("joyboy_v3") and style.get("handle"):
                 pill_text = f"{wm}  {style['handle']}"
             pill_path = os.path.abspath(os.path.join(a.out, f".pill-{cid}.png"))
@@ -335,7 +427,17 @@ def main():
         preset = "slow" if a.best else "medium"
         # No background music in any style (papa, 17 Dec 2026): original
         # dialogue only, loudness-normalized.
-        audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
+        if style.get("rerender_v2"):
+            # dialog loudnorm -14 LUFS tanpa musik + 1 pop sintesis ffmpeg di punchline
+            punch = float(rv_opts.get("punch_at", style.get("punch_at", clip.get("punch_at", 20.0))))
+            if punch >= dur:
+                punch = max(0.0, dur - 3.85)
+            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,aformat=channel_layouts=stereo[dlg];"
+                     f"aevalsrc=exprs='0.35*sin(2*PI*520*t)*exp(-20*t)':s=48000:d=0.3,pan=stereo|c0=c0|c1=c0,adelay={int(punch * 1000)}|{int(punch * 1000)}[pop];"
+                     f"[dlg][pop]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.89,"
+                     f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
+        else:
+            audio = (f";[0:a]highpass=f=80,loudnorm=I=-14:TP=-1:LRA=11,"
                  f"afade=t=in:st=0:d=0.01,afade=t=out:st={max(dur - 0.02, 0):.2f}:d=0.01[aout]")
         run(["ffmpeg", "-y", "-ss", str(clip["start"]), "-i", clip_video,
              "-filter_complex", vf + audio,
