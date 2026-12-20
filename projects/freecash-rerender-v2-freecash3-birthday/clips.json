@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFE600",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 13.35,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "A nickname compliment turns into a full birthday argument in the RV. #ChristmasExpress #Benji #Max",
+   "end": 15.5,
+   "focus_x": 0.62,
+   "hook": "YOU FORGOT MY BIRTHDAY?",
+   "hook_lines": [
+    "YOU FORGOT MY",
+    "BIRTHDAY?"
+   ],
+   "id": "freecash3-birthday",
+   "punch_in": {
+    "at": 13.1,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "The Birthday Argument in the RV"
+  }
+ ]
+}
