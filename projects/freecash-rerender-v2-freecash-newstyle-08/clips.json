@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#39FF14",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 8.25,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "Benji finally admits wearing the Santa outfit all day is itchy and weird. #ChristmasExpress #Benji #Santa",
+   "end": 10.2,
+   "focus_x": 0.62,
+   "hook": "SANTA'S SUIT IS ITCHY AND WEIRD",
+   "hook_lines": [
+    "SANTA'S SUIT IS",
+    "ITCHY AND WEIRD"
+   ],
+   "id": "freecash-newstyle-08",
+   "punch_in": {
+    "at": 8.0,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "Santa's Suit Is Itchy and Weird"
+  }
+ ]
+}
