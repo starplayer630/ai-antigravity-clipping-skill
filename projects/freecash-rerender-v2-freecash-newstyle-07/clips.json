@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFE600",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 17.55,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "Benji insists it is not a bad mood, he is simply hungry and cranky. #ChristmasExpress #Benji #Santa",
+   "end": 20.5,
+   "focus_x": 0.58,
+   "hook": "BENJI ISN'T MAD HE'S JUST HUNGRY",
+   "hook_lines": [
+    "BENJI ISN'T MAD",
+    "HE'S JUST HUNGRY"
+   ],
+   "id": "freecash-newstyle-07",
+   "punch_in": {
+    "at": 17.3,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "Benji Wasn't Mad, He Was Hungry"
+  }
+ ]
+}
