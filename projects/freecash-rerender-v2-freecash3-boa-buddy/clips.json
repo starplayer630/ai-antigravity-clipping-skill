@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#39FF14",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 12.05,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "Benji asks the boa if it likes him and waits for an answer. #ChristmasExpress #Benji #Santa",
+   "end": 14.2,
+   "focus_x": 0.55,
+   "hook": "SANTA ASKED THE BOA A QUESTION",
+   "hook_lines": [
+    "SANTA ASKED THE",
+    "BOA A QUESTION"
+   ],
+   "id": "freecash3-boa-buddy",
+   "punch_in": {
+    "at": 11.8,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "Santa Asked the Boa a Question"
+  }
+ ]
+}
