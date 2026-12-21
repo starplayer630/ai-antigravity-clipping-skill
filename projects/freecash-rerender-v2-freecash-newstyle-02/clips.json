@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#00F0FF",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 13.15,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "A mystery van in Florida gets the full anything-goes treatment. #freecash #ChristmasExpress #Florida",
+   "end": 14.5,
+   "focus_x": 0.68,
+   "hook": "WHAT'S IN THAT MYSTERY VAN?",
+   "hook_lines": [
+    "WHAT'S IN THAT",
+    "MYSTERY VAN?"
+   ],
+   "id": "freecash-newstyle-02",
+   "punch_in": {
+    "at": 12.9,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "What's Inside That Mystery Van?"
+  }
+ ]
+}
