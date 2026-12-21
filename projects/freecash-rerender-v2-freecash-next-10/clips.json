@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#39FF14",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 10.05,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "Three bacon strips and a tiny egg after an hour of waiting. #freecash #ChristmasExpress #Benji",
+   "end": 11.5,
+   "focus_x": 0.5,
+   "hook": "WAITED AN HOUR FOR THIS?",
+   "hook_lines": [
+    "WAITED AN HOUR",
+    "FOR THIS?"
+   ],
+   "id": "freecash-next-10",
+   "punch_in": {
+    "at": 9.8,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "He Waited an Hour for This Breakfast"
+  }
+ ]
+}
