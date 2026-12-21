@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#00F0FF",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 22.75,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "The bird says hello, copies Santa, then gets asked the big question. #freecash #ChristmasExpress #Santa",
+   "end": 24.9,
+   "focus_x": 0.45,
+   "hook": "THE BIRD TALKED BACK TO SANTA",
+   "hook_lines": [
+    "THE BIRD TALKED",
+    "BACK TO SANTA"
+   ],
+   "id": "freecash-repl-12",
+   "punch_in": {
+    "at": 22.5,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "This Bird Would Not Stop Talking Back"
+  }
+ ]
+}
