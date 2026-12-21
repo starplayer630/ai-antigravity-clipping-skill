@@ -1,0 +1,41 @@
+{
+ "clips": [
+  {
+   "caption": "Sleeping in an RV for weeks gets stinky, and everyone blames Benji. #freecash #ChristmasExpress #Benji",
+   "end": 26.92,
+   "focus_x": 0.62,
+   "hook": "MISSING XMAS FOR THIS TRIP",
+   "hook_lines": [
+    "MISSING XMAS",
+    "FOR THIS TRIP"
+   ],
+   "id": "freecash-next-07",
+   "punch_in": {
+    "at": 25.8,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 700,
+    "w": 1300,
+    "x": 620,
+    "y": 160
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "They Missed Christmas for This Road Trip"
+  }
+ ],
+ "style": {
+  "accent": "#FFE600",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 26.05,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "video": "source.mp4"
+}
