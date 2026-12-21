@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#39FF14",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 20.25,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "Batteries, cameras and mics everywhere, all for the viewers. #freecash #ChristmasExpress #Benji",
+   "end": 22.6,
+   "focus_x": 0.72,
+   "hook": "THIS STREAM IS AN INSANE TASK",
+   "hook_lines": [
+    "THIS STREAM IS",
+    "AN INSANE TASK"
+   ],
+   "id": "freecash-next-08",
+   "punch_in": {
+    "at": 20.0,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "Running This Stream Is an Insane Task"
+  }
+ ]
+}
