@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#FFE600",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 8.25,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "The wrong tape, a loud noise, and a microphone that needed turning down. #freecash #ChristmasExpress #Max",
+   "end": 11.95,
+   "focus_x": 0.38,
+   "hook": "THE TAPE WAS WRONG ANYWAY",
+   "hook_lines": [
+    "THE TAPE WAS",
+    "WRONG ANYWAY"
+   ],
+   "id": "freecash3-tape-mic",
+   "punch_in": {
+    "at": 8.0,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "Gift Wrapping Hit a Microphone Problem"
+  }
+ ]
+}
