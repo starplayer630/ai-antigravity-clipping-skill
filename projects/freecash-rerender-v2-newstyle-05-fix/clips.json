@@ -1,0 +1,41 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "accent": "#00F0FF",
+  "hook": true,
+  "hook_seconds": 5,
+  "music": "none_funny",
+  "pill_position": "bottom",
+  "rerender_v2": true,
+  "sfx_pop_at": 12.75,
+  "uppercase": true,
+  "watermark": "Freecash Christmas Express @ClipperAdel"
+ },
+ "clips": [
+  {
+   "caption": "Benji decides Florida's official vibe should be damp and stinky. #ChristmasExpress #Benji #Florida",
+   "end": 15.3,
+   "focus_x": 0.62,
+   "hook": "FLORIDA'S MOTTO DAMP & STINKY",
+   "hook_lines": [
+    "FLORIDA'S MOTTO",
+    "DAMP & STINKY"
+   ],
+   "id": "freecash-newstyle-05",
+   "punch_in": {
+    "at": 12.5,
+    "scale": 1.14
+   },
+   "reframe": "crop",
+   "source_crop": {
+    "h": 780,
+    "w": 1920,
+    "x": 0,
+    "y": 80
+   },
+   "start": 0.0,
+   "tighten": false,
+   "title": "Benji Invented Florida's New Motto"
+  }
+ ]
+}
