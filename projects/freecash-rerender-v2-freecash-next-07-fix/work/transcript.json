@@ -1,0 +1,384 @@
+{
+ "words": [
+  {
+   "word": "Guys,",
+   "start": 0.0,
+   "end": 0.74
+  },
+  {
+   "word": "we",
+   "start": 0.82,
+   "end": 0.9
+  },
+  {
+   "word": "are",
+   "start": 0.9,
+   "end": 1.02
+  },
+  {
+   "word": "actually",
+   "start": 1.02,
+   "end": 1.32
+  },
+  {
+   "word": "missing",
+   "start": 1.32,
+   "end": 1.74
+  },
+  {
+   "word": "Christmas",
+   "start": 1.74,
+   "end": 2.86
+  },
+  {
+   "word": "with",
+   "start": 2.86,
+   "end": 3.62
+  },
+  {
+   "word": "our",
+   "start": 3.62,
+   "end": 3.74
+  },
+  {
+   "word": "families",
+   "start": 3.74,
+   "end": 4.22
+  },
+  {
+   "word": "due",
+   "start": 4.22,
+   "end": 5.34
+  },
+  {
+   "word": "to",
+   "start": 5.34,
+   "end": 5.52
+  },
+  {
+   "word": "this",
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "word": "trip",
+   "start": 5.76,
+   "end": 6.08
+  },
+  {
+   "word": "only",
+   "start": 6.08,
+   "end": 7.46
+  },
+  {
+   "word": "to",
+   "start": 7.46,
+   "end": 7.74
+  },
+  {
+   "word": "give",
+   "start": 7.74,
+   "end": 8.22
+  },
+  {
+   "word": "you",
+   "start": 8.22,
+   "end": 8.52
+  },
+  {
+   "word": "guys",
+   "start": 8.52,
+   "end": 8.88
+  },
+  {
+   "word": "something",
+   "start": 8.88,
+   "end": 9.22
+  },
+  {
+   "word": "back",
+   "start": 9.22,
+   "end": 9.56
+  },
+  {
+   "word": "and",
+   "start": 9.56,
+   "end": 10.04
+  },
+  {
+   "word": "some",
+   "start": 10.04,
+   "end": 10.3
+  },
+  {
+   "word": "cool",
+   "start": 10.3,
+   "end": 10.56
+  },
+  {
+   "word": "content.",
+   "start": 10.56,
+   "end": 10.8
+  },
+  {
+   "word": "We",
+   "start": 10.84,
+   "end": 11.24
+  },
+  {
+   "word": "are",
+   "start": 11.24,
+   "end": 11.32
+  },
+  {
+   "word": "literally",
+   "start": 11.32,
+   "end": 11.56
+  },
+  {
+   "word": "sleeping",
+   "start": 11.56,
+   "end": 12.2
+  },
+  {
+   "word": "like",
+   "start": 12.2,
+   "end": 12.56
+  },
+  {
+   "word": "four",
+   "start": 12.56,
+   "end": 13.1
+  },
+  {
+   "word": "weeks",
+   "start": 13.1,
+   "end": 13.36
+  },
+  {
+   "word": "in",
+   "start": 13.36,
+   "end": 13.74
+  },
+  {
+   "word": "this",
+   "start": 13.74,
+   "end": 14.0
+  },
+  {
+   "word": "RV",
+   "start": 14.0,
+   "end": 14.36
+  },
+  {
+   "word": "together",
+   "start": 14.36,
+   "end": 15.08
+  },
+  {
+   "word": "and",
+   "start": 15.08,
+   "end": 16.52
+  },
+  {
+   "word": "it",
+   "start": 16.52,
+   "end": 16.62
+  },
+  {
+   "word": "gets",
+   "start": 16.62,
+   "end": 16.74
+  },
+  {
+   "word": "a",
+   "start": 16.74,
+   "end": 16.86
+  },
+  {
+   "word": "little",
+   "start": 16.86,
+   "end": 17.02
+  },
+  {
+   "word": "stinky",
+   "start": 17.02,
+   "end": 17.38
+  },
+  {
+   "word": "sometimes.",
+   "start": 17.38,
+   "end": 17.8
+  },
+  {
+   "word": "It",
+   "start": 17.78,
+   "end": 18.16
+  },
+  {
+   "word": "is",
+   "start": 18.16,
+   "end": 18.3
+  },
+  {
+   "word": "way",
+   "start": 18.3,
+   "end": 18.44
+  },
+  {
+   "word": "stinky",
+   "start": 18.44,
+   "end": 18.68
+  },
+  {
+   "word": "and",
+   "start": 18.68,
+   "end": 18.88
+  },
+  {
+   "word": "I",
+   "start": 18.88,
+   "end": 18.98
+  },
+  {
+   "word": "would",
+   "start": 18.98,
+   "end": 19.04
+  },
+  {
+   "word": "say",
+   "start": 19.04,
+   "end": 19.18
+  },
+  {
+   "word": "most",
+   "start": 19.18,
+   "end": 19.5
+  },
+  {
+   "word": "of",
+   "start": 19.5,
+   "end": 19.54
+  },
+  {
+   "word": "it",
+   "start": 19.54,
+   "end": 19.66
+  },
+  {
+   "word": "is",
+   "start": 19.66,
+   "end": 19.76
+  },
+  {
+   "word": "you.",
+   "start": 19.76,
+   "end": 19.88
+  },
+  {
+   "word": "Yeah,",
+   "start": 20.32,
+   "end": 20.32
+  },
+  {
+   "word": "most",
+   "start": 20.64,
+   "end": 20.94
+  },
+  {
+   "word": "of",
+   "start": 20.94,
+   "end": 21.06
+  },
+  {
+   "word": "it.",
+   "start": 21.06,
+   "end": 21.2
+  },
+  {
+   "word": "Most",
+   "start": 21.64,
+   "end": 21.92
+  },
+  {
+   "word": "of",
+   "start": 21.92,
+   "end": 22.02
+  },
+  {
+   "word": "the",
+   "start": 22.02,
+   "end": 22.14
+  },
+  {
+   "word": "stinkiness",
+   "start": 22.14,
+   "end": 22.6
+  },
+  {
+   "word": "is",
+   "start": 22.6,
+   "end": 22.74
+  },
+  {
+   "word": "definitely",
+   "start": 22.74,
+   "end": 23.06
+  },
+  {
+   "word": "due",
+   "start": 23.06,
+   "end": 23.2
+  },
+  {
+   "word": "to",
+   "start": 23.2,
+   "end": 23.32
+  },
+  {
+   "word": "Benji.",
+   "start": 23.32,
+   "end": 23.68
+  },
+  {
+   "word": "No,",
+   "start": 23.78,
+   "end": 24.12
+  },
+  {
+   "word": "I'm",
+   "start": 24.48,
+   "end": 24.68
+  },
+  {
+   "word": "a",
+   "start": 24.68,
+   "end": 24.76
+  },
+  {
+   "word": "clean",
+   "start": 24.76,
+   "end": 25.08
+  },
+  {
+   "word": "non-stinky.",
+   "start": 25.08,
+   "end": 25.84
+  },
+  {
+   "word": "Everyone",
+   "start": 26.3,
+   "end": 26.52
+  },
+  {
+   "word": "knows",
+   "start": 26.52,
+   "end": 26.74
+  },
+  {
+   "word": "that.",
+   "start": 26.74,
+   "end": 26.92
+  }
+ ]
+}
