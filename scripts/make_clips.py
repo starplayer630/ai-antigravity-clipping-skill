@@ -65,11 +65,55 @@ Style: RerenderHook1,DejaVu Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000
 Style: RerenderHook2,DejaVu Sans,132,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,68,100,0,0,1,7,3,5,40,40,0,1
 Style: RerenderCap,DejaVu Sans,124,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,90,100,0,0,1,7,3,5,50,50,0,1
 Style: RerenderCapNeon,DejaVu Sans,124,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,-1,0,0,0,90,100,0,0,1,7,3,5,50,50,0,1
+Style: NuwaChan,DejaVu Sans,40,&H00FFFFFF,&H00FFFFFF,&H002E9E3F,&H002E9E3F,-1,0,0,0,100,100,0,0,3,14,0,7,0,0,0,1
+Style: NuwaCamp,DejaVu Sans,34,&H00FFFFFF,&H00FFFFFF,&H00222222,&H00222222,-1,0,0,0,100,100,0,0,3,12,0,9,0,0,0,1
+Style: NuwaHook,DejaVu Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,82,100,0,0,1,6,2,5,30,30,0,1
+Style: NuwaHookMid,DejaVu Sans,104,&H0000E6FF,&H0000E6FF,&H000000C8,&H000000C8,-1,0,0,0,82,100,0,0,3,20,0,5,30,30,0,1
+Style: NuwaCapK,DejaVu Sans,80,&H0000E6FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,6,2,5,50,50,0,1
+Style: NuwaFoot,DejaVu Sans,42,&H0040D060,&H0040D060,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,5,30,30,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = []
     dur = clip["end"] - clip["start"]
+    if style.get("nuwa_panel"):
+        # NUWA PANEL (Panduan Clipper sample): hook 3 baris panel atas (baris
+        # tengah kuning kotak merah), channel pil hijau kiri atas, kampanye
+        # kanan atas, subtitle karaoke putih-kuning di panel hitam bawah.
+        chan = str(style.get("handle", "@ClipperAdel")).replace("{", "").replace("}", "")
+        camp = str(style.get("campaign_label", "FREECASH CHRISTMAS EXPRESS")).replace("{", "").replace("}", "")
+        events.append(f"Dialogue: 4,{ass_time(0)},{ass_time(dur)},NuwaChan,,0,0,0,,{{\\an7\\pos(36,34)}}{chan}")
+        events.append(f"Dialogue: 4,{ass_time(0)},{ass_time(dur)},NuwaCamp,,0,0,0,,{{\\an9\\pos(1044,38)}}{camp}")
+        lines = [str(x).strip().upper().replace("{", "").replace("}", "") for x in (clip.get("hook_lines") or []) if str(x).strip()]
+        if not lines and clip.get("hook"):
+            lines = [str(clip["hook"]).upper()]
+        for i, line in enumerate(lines[:3]):
+            sty = "NuwaHookMid" if i == 1 else "NuwaHook"
+            fs = 104 if i == 1 else (92 if len(line) <= 14 else 72)
+            events.append(f"Dialogue: 4,{ass_time(0)},{ass_time(dur)},{sty},,0,0,0,,{{\\an5\\pos(540,{185 + i * 118})\\fs{fs}}}{line}")
+        foot = str(style.get("footer_label", "Freecash Christmas Express")).replace("{", "").replace("}", "")
+        events.append(f"Dialogue: 4,{ass_time(0)},{ass_time(dur)},NuwaFoot,,0,0,0,,{{\\an5\\pos(540,1840)}}{foot}")
+        cw = [w for w in words if w["end"] > clip["start"] and w["start"] < clip["end"]]
+        groups, cur = [], []
+        for w in cw:
+            if cur and (len(cur) >= 4 or w["start"] - cur[-1]["end"] > 0.35 or cur[-1]["word"].strip().endswith((".", "!", "?", ","))):
+                groups.append(cur); cur = []
+            cur.append(w)
+        if cur:
+            groups.append(cur)
+        for g in groups:
+            start = max(0.0, g[0]["start"] - clip["start"])
+            end = max(start + 0.3, g[-1]["end"] - clip["start"])
+            seg = []
+            for j, w in enumerate(g):
+                nxt = g[j + 1]["start"] if j + 1 < len(g) else w["end"]
+                cs = max(1, int(round((nxt - w["start"]) * 100)))
+                txt = w["word"].strip().replace(chr(92), "").replace("{", "").replace("}", "")
+                seg.append(f"{{\\k{cs}}}{txt}")
+            events.append(f"Dialogue: 5,{ass_time(start)},{ass_time(end)},NuwaCapK,,0,0,0,,{{\\an5\\pos(540,1650)}}{' '.join(seg)}")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(header + chr(10).join(events) + chr(10))
+        return
     if style.get("rerender_v2"):
         # RERENDER v2: hook dua baris 0-5s tanpa kotak + caption 1 kata spring pop
         opts = style.get("rerender_v2") if isinstance(style.get("rerender_v2"), dict) else {}
@@ -213,6 +257,31 @@ def make_pill(text, path):
 def video_filter(clip, sw, sh, ass_path, style=None, pill_path=None, logo_path=None):
     mode = clip.get("reframe", "crop")
     focus = float(clip.get("focus_x", 0.5))
+    if style and style.get("nuwa_panel"):
+        # NUWA PANEL layout 1080x1920: panel hitam atas 0-470, video tengah
+        # 470-1450 dibingkai garis merah atas + hijau bawah, panel hitam
+        # bawah 1450-1920 untuk subtitle karaoke (tidak menutupi wajah).
+        pre = clip.get("source_crop") or {}
+        py = int(float(pre.get("y", 80)) * sh / 1080)
+        ph = int(float(pre.get("h", 780)) * sh / 1080)
+        ph = max(2, min(sh - py, ph)); ph -= ph % 2
+        pw = int(ph * 1080 / 980); pw -= pw % 2
+        pw = min(sw, pw)
+        px = int(max(0, min(sw - pw, focus * sw - pw / 2)))
+        punch = float((clip.get("punch_in") or {}).get("at", 14.6))
+        zoom_amt = max(0.0, float((clip.get("punch_in") or {}).get("scale", 1.12)) - 1.0)
+        zexpr = f"(1+{zoom_amt}*min(max((t-{punch})/0.4\\,0)\\,1))"
+        vf = (f"[0:v]crop={pw}:{ph}:{px}:{py},"
+              f"scale=w='trunc(1080*{zexpr}/2)*2':h='trunc(980*{zexpr}/2)*2':eval=frame,"
+              f"crop=1080:980:(iw-1080)/2:(ih-980)/2,pad=1080:1920:0:470:black,"
+              f"drawbox=x=0:y=462:w=1080:h=8:color=red:t=fill,"
+              f"drawbox=x=0:y=1450:w=1080:h=8:color=green:t=fill[base]")
+        if ass_path:
+            esc = ass_path.replace(chr(92), chr(92) * 2).replace(":", chr(92) + ":").replace("'", chr(92) + "'")
+            vf += f";[base]ass='{esc}'[vout]"
+        else:
+            vf += ";[base]null[vout]"
+        return vf
     if style and style.get("rerender_v2"):
         # RERENDER v2: pre-crop donor overlay, bg blur+gradient, fg rapat, punch-in +14%
         opts = style.get("rerender_v2") if isinstance(style.get("rerender_v2"), dict) else {}
