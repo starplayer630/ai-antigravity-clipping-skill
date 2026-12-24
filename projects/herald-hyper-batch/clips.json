@@ -1,0 +1,73 @@
+{
+ "video": "source01.mp4",
+ "style": {
+  "joyboy_v3": true,
+  "watermark": "The Herald Championship",
+  "handle": "@adelia-hyper",
+  "logo_file": "logo.png",
+  "logo_w": 920,
+  "logo_y": 1620
+ },
+ "clips": [
+  {
+   "id": "herald-12-eat-branch",
+   "start": 0,
+   "end": 20,
+   "hook": "HE ATE THE BRANCH",
+   "title": "Eating a Branch Became the Hype Play",
+   "caption": "Eating a Branch Became the Hype Play | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source12.mp4",
+   "transcript": "work/transcript12.json"
+  },
+  {
+   "id": "herald-13-clip-farming",
+   "start": 0,
+   "end": 20,
+   "hook": "BRO IS CLIP FARMING",
+   "title": "Clip Farming in the Herald Championship",
+   "caption": "Clip Farming in the Herald Championship | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source13.mp4",
+   "transcript": "work/transcript13.json"
+  },
+  {
+   "id": "herald-14-monkey-tree",
+   "start": 0,
+   "end": 20,
+   "hook": "HE IS A TREE NOW",
+   "title": "Monkey King Tried Hiding as a Tree",
+   "caption": "Monkey King Tried Hiding as a Tree | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source14.mp4",
+   "transcript": "work/transcript14.json"
+  },
+  {
+   "id": "herald-15-whose-build",
+   "start": 0,
+   "end": 20,
+   "hook": "WHOSE BUILD IS IT?",
+   "title": "Whose Herald Build Is This Anyway?",
+   "caption": "Whose Herald Build Is This Anyway? | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source15.mp4",
+   "transcript": "work/transcript15.json"
+  },
+  {
+   "id": "herald-16-build-chaos",
+   "start": 0,
+   "end": 20,
+   "hook": "THIS BUILD IS CHAOS",
+   "title": "The Most Chaotic Herald Builds Ranked",
+   "caption": "The Most Chaotic Herald Builds Ranked | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source16.mp4",
+   "transcript": "work/transcript16.json"
+  }
+ ]
+}
