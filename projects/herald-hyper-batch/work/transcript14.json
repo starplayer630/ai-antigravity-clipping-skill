@@ -1,0 +1,309 @@
+{
+ "words": [
+  {
+   "word": "I",
+   "start": 0.31,
+   "end": 0.71
+  },
+  {
+   "word": "don't",
+   "start": 0.71,
+   "end": 0.95
+  },
+  {
+   "word": "understand.",
+   "start": 0.95,
+   "end": 1.31
+  },
+  {
+   "word": "Game",
+   "start": 2.39,
+   "end": 2.73
+  },
+  {
+   "word": "or",
+   "start": 2.73,
+   "end": 2.85
+  },
+  {
+   "word": "death.",
+   "start": 2.85,
+   "end": 2.97
+  },
+  {
+   "word": "Where's",
+   "start": 3.09,
+   "end": 3.09
+  },
+  {
+   "word": "Monkey",
+   "start": 3.09,
+   "end": 3.11
+  },
+  {
+   "word": "King",
+   "start": 3.11,
+   "end": 3.29
+  },
+  {
+   "word": "here?",
+   "start": 3.29,
+   "end": 3.47
+  },
+  {
+   "word": "He's",
+   "start": 4.09,
+   "end": 4.33
+  },
+  {
+   "word": "going",
+   "start": 4.33,
+   "end": 4.43
+  },
+  {
+   "word": "to",
+   "start": 4.43,
+   "end": 4.53
+  },
+  {
+   "word": "get",
+   "start": 4.53,
+   "end": 4.57
+  },
+  {
+   "word": "Monkey.",
+   "start": 4.57,
+   "end": 4.83
+  },
+  {
+   "word": "Or",
+   "start": 6.61,
+   "end": 6.97
+  },
+  {
+   "word": "not.",
+   "start": 6.97,
+   "end": 7.15
+  },
+  {
+   "word": "He",
+   "start": 7.53,
+   "end": 7.59
+  },
+  {
+   "word": "did",
+   "start": 7.59,
+   "end": 7.65
+  },
+  {
+   "word": "not",
+   "start": 7.65,
+   "end": 7.77
+  },
+  {
+   "word": "keep",
+   "start": 7.77,
+   "end": 7.93
+  },
+  {
+   "word": "face.",
+   "start": 7.93,
+   "end": 8.15
+  },
+  {
+   "word": "Monkey's",
+   "start": 8.17,
+   "end": 8.41
+  },
+  {
+   "word": "under",
+   "start": 8.41,
+   "end": 8.51
+  },
+  {
+   "word": "a",
+   "start": 8.51,
+   "end": 8.67
+  },
+  {
+   "word": "ward",
+   "start": 8.67,
+   "end": 8.79
+  },
+  {
+   "word": "though.",
+   "start": 8.79,
+   "end": 8.99
+  },
+  {
+   "word": "Oh,",
+   "start": 9.79,
+   "end": 9.97
+  },
+  {
+   "word": "he's",
+   "start": 10.09,
+   "end": 10.09
+  },
+  {
+   "word": "going",
+   "start": 10.09,
+   "end": 10.53
+  },
+  {
+   "word": "to",
+   "start": 10.53,
+   "end": 10.59
+  },
+  {
+   "word": "be",
+   "start": 10.59,
+   "end": 10.63
+  },
+  {
+   "word": "a",
+   "start": 10.63,
+   "end": 10.75
+  },
+  {
+   "word": "tree.",
+   "start": 10.75,
+   "end": 10.91
+  },
+  {
+   "word": "He's",
+   "start": 11.11,
+   "end": 11.15
+  },
+  {
+   "word": "going",
+   "start": 11.15,
+   "end": 11.15
+  },
+  {
+   "word": "to",
+   "start": 11.15,
+   "end": 11.29
+  },
+  {
+   "word": "be",
+   "start": 11.29,
+   "end": 11.37
+  },
+  {
+   "word": "a",
+   "start": 11.37,
+   "end": 11.47
+  },
+  {
+   "word": "tree.",
+   "start": 11.47,
+   "end": 11.65
+  },
+  {
+   "word": "They",
+   "start": 11.95,
+   "end": 12.13
+  },
+  {
+   "word": "seem",
+   "start": 12.13,
+   "end": 12.31
+  },
+  {
+   "word": "to",
+   "start": 12.31,
+   "end": 12.51
+  },
+  {
+   "word": "be",
+   "start": 12.51,
+   "end": 12.67
+  },
+  {
+   "word": "a",
+   "start": 12.67,
+   "end": 12.67
+  },
+  {
+   "word": "tree,",
+   "start": 12.67,
+   "end": 12.67
+  },
+  {
+   "word": "but",
+   "start": 12.67,
+   "end": 12.67
+  },
+  {
+   "word": "they",
+   "start": 12.67,
+   "end": 12.79
+  },
+  {
+   "word": "know",
+   "start": 12.79,
+   "end": 12.99
+  },
+  {
+   "word": "that's",
+   "start": 12.99,
+   "end": 13.15
+  },
+  {
+   "word": "on.",
+   "start": 13.15,
+   "end": 13.33
+  },
+  {
+   "word": "Oh,",
+   "start": 14.41,
+   "end": 14.81
+  },
+  {
+   "word": "the",
+   "start": 14.85,
+   "end": 14.95
+  },
+  {
+   "word": "ward.",
+   "start": 14.95,
+   "end": 15.33
+  },
+  {
+   "word": "Oh,",
+   "start": 15.61,
+   "end": 15.93
+  },
+  {
+   "word": "no.",
+   "start": 16.01,
+   "end": 16.27
+  },
+  {
+   "word": "It's",
+   "start": 18.91,
+   "end": 19.31
+  },
+  {
+   "word": "just",
+   "start": 19.31,
+   "end": 19.55
+  },
+  {
+   "word": "the",
+   "start": 19.55,
+   "end": 19.77
+  },
+  {
+   "word": "Monkey",
+   "start": 19.77,
+   "end": 19.99
+  },
+  {
+   "word": "King",
+   "start": 19.99,
+   "end": 20.27
+  }
+ ]
+}
