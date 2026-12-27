@@ -1,0 +1,25 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "gmaddon_v1": true,
+  "watermark": "The Herald Championship",
+  "handle": "@ClipperAdel",
+  "logo_file": "logo.png",
+  "logo_w": 660,
+  "logo_y": 1520
+ },
+ "clips": [
+  {
+   "id": "herald-17-team-sleepy-ward",
+   "start": 0,
+   "end": 14.2,
+   "hook": "SAME WARD SPOT AGAIN",
+   "title": "Team Sleepy Put a Ward in the Same Spot",
+   "caption": "Team Sleepy Put a Ward in the Same Spot | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source.mp4",
+   "transcript": "work/transcript.json"
+  }
+ ]
+}
