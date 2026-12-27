@@ -1,0 +1,25 @@
+{
+ "video": "source.mp4",
+ "style": {
+  "gmaddon_v1": true,
+  "watermark": "The Herald Championship",
+  "handle": "@adelia-hyper",
+  "logo_file": "logo.png",
+  "logo_w": 660,
+  "logo_y": 1520
+ },
+ "clips": [
+  {
+   "id": "herald-20-jimin-standing-still",
+   "start": 0,
+   "end": 9.3,
+   "hook": "WHY IS HE STANDING STILL?",
+   "title": "Jimin Just Stood Completely Still",
+   "caption": "Jimin Just Stood Completely Still | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source.mp4",
+   "transcript": "work/transcript.json"
+  }
+ ]
+}
