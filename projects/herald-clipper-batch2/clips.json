@@ -1,0 +1,61 @@
+{
+ "video": "source01.mp4",
+ "style": {
+  "gmaddon_v1": true,
+  "watermark": "The Herald Championship",
+  "handle": "@ClipperAdel",
+  "logo_file": "logo.png",
+  "logo_w": 660,
+  "logo_y": 1520
+ },
+ "clips": [
+  {
+   "id": "herald-01-fountain-fight",
+   "start": 0,
+   "end": 17.9,
+   "hook": "WHO SURVIVES THIS FIGHT?",
+   "title": "This Herald Team Fight Went Completely Wild",
+   "caption": "This Herald Team Fight Went Completely Wild | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source01.mp4",
+   "transcript": "work/transcript01.json"
+  },
+  {
+   "id": "herald-08-treeline-zombies",
+   "start": 0.6,
+   "end": 19.3,
+   "hook": "STUCK WITH THE ZOMBIES",
+   "title": "Trapped in the Treeline With the Zombies",
+   "caption": "Trapped in the Treeline With the Zombies | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source08.mp4",
+   "transcript": "work/transcript08.json"
+  },
+  {
+   "id": "herald-18-casters-no-idea",
+   "start": 0,
+   "end": 18.2,
+   "hook": "NOBODY HAD ANY IDEA",
+   "title": "The Casters Had Absolutely No Idea",
+   "caption": "The Casters Had Absolutely No Idea | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source18.mp4",
+   "transcript": "work/transcript18.json"
+  },
+  {
+   "id": "herald-19-monkey-king-bar",
+   "start": 0,
+   "end": 14.2,
+   "hook": "MONKEY KING RUSHES WHAT?",
+   "title": "Monkey King Is Rushing Monkey King Bar",
+   "caption": "Monkey King Is Rushing Monkey King Bar | The Herald Championship clips are pure chaos. 1XBET promo code 1XJENKINS #dota2 #herald #gaming #1xbet",
+   "focus_x": 0.5,
+   "reframe": "crop",
+   "source": "source19.mp4",
+   "transcript": "work/transcript19.json"
+  }
+ ]
+}
