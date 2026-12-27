@@ -1,0 +1,155 @@
+{
+ "words": [
+  {
+   "word": "And",
+   "start": 0.18,
+   "end": 0.6
+  },
+  {
+   "word": "by",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "word": "the",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "word": "way,",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "word": "Monkey",
+   "start": 1.04,
+   "end": 1.22
+  },
+  {
+   "word": "King",
+   "start": 1.22,
+   "end": 1.46
+  },
+  {
+   "word": "is",
+   "start": 1.46,
+   "end": 1.8
+  },
+  {
+   "word": "rushing",
+   "start": 1.8,
+   "end": 2.24
+  },
+  {
+   "word": "Monkey",
+   "start": 2.24,
+   "end": 3.04
+  },
+  {
+   "word": "King",
+   "start": 3.04,
+   "end": 3.24
+  },
+  {
+   "word": "bar.",
+   "start": 3.24,
+   "end": 3.48
+  },
+  {
+   "word": "Because",
+   "start": 5.08,
+   "end": 5.5
+  },
+  {
+   "word": "he's",
+   "start": 5.5,
+   "end": 5.76
+  },
+  {
+   "word": "Monkey",
+   "start": 5.76,
+   "end": 6.02
+  },
+  {
+   "word": "King.",
+   "start": 6.02,
+   "end": 6.3
+  },
+  {
+   "word": "Oh,",
+   "start": 9.33,
+   "end": 9.73
+  },
+  {
+   "word": "it's",
+   "start": 9.73,
+   "end": 9.73
+  },
+  {
+   "word": "not",
+   "start": 9.73,
+   "end": 9.95
+  },
+  {
+   "word": "going",
+   "start": 9.95,
+   "end": 10.13
+  },
+  {
+   "word": "to",
+   "start": 10.13,
+   "end": 10.15
+  },
+  {
+   "word": "last.",
+   "start": 10.15,
+   "end": 10.37
+  },
+  {
+   "word": "It's",
+   "start": 11.23,
+   "end": 11.63
+  },
+  {
+   "word": "not",
+   "start": 11.63,
+   "end": 11.79
+  },
+  {
+   "word": "happening.",
+   "start": 11.79,
+   "end": 12.09
+  },
+  {
+   "word": "He's",
+   "start": 12.45,
+   "end": 12.81
+  },
+  {
+   "word": "going",
+   "start": 12.81,
+   "end": 12.99
+  },
+  {
+   "word": "for",
+   "start": 12.99,
+   "end": 13.27
+  },
+  {
+   "word": "the",
+   "start": 13.27,
+   "end": 13.41
+  },
+  {
+   "word": "lower",
+   "start": 13.41,
+   "end": 13.65
+  },
+  {
+   "word": "build.",
+   "start": 13.65,
+   "end": 13.97
+  }
+ ],
+ "text": "And by the way, Monkey King is rushing Monkey King bar. Because he's Monkey King. Oh, it's not going to last. It's not happening. He's going for the lower build."
+}

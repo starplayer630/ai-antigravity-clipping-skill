@@ -1,0 +1,125 @@
+{
+ "words": [
+  {
+   "word": "No,",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "word": "no",
+   "start": 0.46,
+   "end": 0.64
+  },
+  {
+   "word": "idea.",
+   "start": 0.64,
+   "end": 1.0
+  },
+  {
+   "word": "Did",
+   "start": 4.16,
+   "end": 4.56
+  },
+  {
+   "word": "you",
+   "start": 4.56,
+   "end": 4.96
+  },
+  {
+   "word": "know",
+   "start": 4.96,
+   "end": 5.1
+  },
+  {
+   "word": "that?",
+   "start": 5.1,
+   "end": 5.22
+  },
+  {
+   "word": "I",
+   "start": 5.4,
+   "end": 5.42
+  },
+  {
+   "word": "did.",
+   "start": 5.42,
+   "end": 5.54
+  },
+  {
+   "word": "I",
+   "start": 6.12,
+   "end": 6.24
+  },
+  {
+   "word": "had",
+   "start": 6.24,
+   "end": 6.36
+  },
+  {
+   "word": "no",
+   "start": 6.36,
+   "end": 6.52
+  },
+  {
+   "word": "idea.",
+   "start": 6.52,
+   "end": 6.74
+  },
+  {
+   "word": "Huh.",
+   "start": 8.54,
+   "end": 8.86
+  },
+  {
+   "word": "What?",
+   "start": 9.98,
+   "end": 10.38
+  },
+  {
+   "word": "I",
+   "start": 11.68,
+   "end": 12.08
+  },
+  {
+   "word": "don't",
+   "start": 12.08,
+   "end": 12.48
+  },
+  {
+   "word": "know.",
+   "start": 12.48,
+   "end": 12.68
+  },
+  {
+   "word": "What?",
+   "start": 15.3,
+   "end": 15.7
+  },
+  {
+   "word": "Top",
+   "start": 16.76,
+   "end": 17.16
+  },
+  {
+   "word": "pops",
+   "start": 17.16,
+   "end": 17.42
+  },
+  {
+   "word": "the",
+   "start": 17.42,
+   "end": 17.62
+  },
+  {
+   "word": "stick,",
+   "start": 17.62,
+   "end": 17.84
+  },
+  {
+   "word": "though?",
+   "start": 18.0,
+   "end": 18.14
+  }
+ ],
+ "text": "No, no idea. Did you know that? I did. I had no idea. Huh. What? I don't know. What? Top pops the stick, though?"
+}
